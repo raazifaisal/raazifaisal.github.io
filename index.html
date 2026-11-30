@@ -206,13 +206,13 @@ footer .gh:hover{text-decoration-color:var(--silk)}
         </article>
         <article class="part w5 rv">
           <div class="pkg">
-            <div class="pkg-top"><span class="silk des">U5</span><span class="silk">Language-model research</span></div>
+            <div class="pkg-top"><span class="silk des">U5</span><span class="silk">Language-model evaluation</span></div>
             <div class="die-win"><canvas data-viz="mem" aria-hidden="true"></canvas></div>
           </div>
           <div class="part-body">
-            <h3>Edited knowledge in small language models</h3>
-            <p>Research on small language models that answer from a knowledge base: whether they follow an edit, keep a deleted fact deleted, and reject a corrupted record. Pre-registered hypotheses and LoRA fine-tunes of 0.5B and 1.5B models, run across Kaggle, an A100 and Kubernetes jobs.</p>
-            <dl class="specs"><dt>Stack</dt><dd>PyTorch · LoRA · Qwen2.5 · Kubernetes</dd></dl>
+            <h3>Verifiers for edited knowledge in language models</h3>
+            <p>Test environments with machine-checked answers for models that answer from a knowledge base: does the model follow a valid update, reject a corrupted record, and keep a deleted fact deleted? Every item carries a reference program, a sandboxed checker scores each answer deterministically with no model as judge, and every build re-verifies the whole answer key. Stores come from FDA drug-label rules (16,800 items) and real Wikidata constraints (15,594 items). The grader also caught a flaw in its own answer key that frontier models exposed, and I fixed it.</p>
+            <dl class="specs"><dt>Result</dt><dd>Separates training recipes (100% vs 3% of edits followed) and models (0.67–0.78 from the record alone, 0.98 given the rules)</dd><dt>Stack</dt><dd>Python AST sandbox · PyTorch · LoRA · Qwen2.5 · Kubernetes</dd></dl>
           </div>
         </article>
         <article class="part w7 rv">
