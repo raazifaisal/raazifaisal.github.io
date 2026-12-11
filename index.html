@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#131316">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%230e0e10'/%3E%3Cpath d='M1 1h4v1H1zM1 2h1v5H1zM5 2h1v2H5zM2 4h3v1H2zM4 5h1v1H4zM5 6h1v1H5z' fill='%23c6f64e'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%230e0e10'/%3E%3Cpath d='M1 1h4v1H1zM1 2h1v5H1zM5 2h1v2H5zM2 4h3v1H2zM4 5h1v1H4zM5 6h1v1H5z' fill='%23ff6b1a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
   /* OKLCH lightness ladder taken from the reference films: page L.19, surface L.22, raised L.28, line L.32 */
   --bg:#131316; --bg2:#1b1b1f; --raised:#27272c; --line:#33333a; --line2:#46464e;
   --fg:#ecebe5; --fg2:#d2d1ca; --dim:#b6b5ae;          /* dim clears APCA Lc 60 on the surface, for 12px labels */
-  --acc:#c6f64e; --acct:#c6f64e; --ink:#0b0b0c;        /* ORCA lime, OKLCH L.91 C.20: Lc 90 as text on dark and under dark text */
+  --acc:#ff6b1a; --acct:#ff9a5c; --ink:#0b0b0c;        /* MONOLITH orange (OKLCH L.70 C.20): surfaces and marks; acct = small orange text (Lc 60) */
   --pad:28px; --top:56px; --bar:76px;
 }
 *{box-sizing:border-box}
@@ -362,8 +362,8 @@ const VIZ = {
       const cx = ox + (i % cols) * cs, cy = oy + Math.floor(i / cols) * cs, pass = r() > .22;
       x.strokeStyle = C.line2; x.lineWidth = 1; x.strokeRect(cx + 2.5, cy + 2.5, cs - 5, cs - 5);
       if (i < scan){
-        if (pass){ x.fillStyle = C.acc; x.fillRect(cx + 5, cy + 5, cs - 10, cs - 10); }     // lime = passed, as in ORCA
-        else { x.strokeStyle = C.dim; x.beginPath(); x.moveTo(cx + 5, cy + 5); x.lineTo(cx + cs - 5, cy + cs - 5); x.moveTo(cx + cs - 5, cy + 5); x.lineTo(cx + 5, cy + cs - 5); x.stroke(); }
+        if (pass){ x.fillStyle = C.fg; x.fillRect(cx + 5, cy + 5, cs - 10, cs - 10); }       // orange = alert, as in MONOLITH: failures are the ones that light up
+        else { x.strokeStyle = C.acc; x.beginPath(); x.moveTo(cx + 5, cy + 5); x.lineTo(cx + cs - 5, cy + cs - 5); x.moveTo(cx + cs - 5, cy + 5); x.lineTo(cx + 5, cy + cs - 5); x.stroke(); }
       }
       if (i === scan && scan < N){ x.strokeStyle = C.acc; x.lineWidth = 2; x.strokeRect(cx + 1, cy + 1, cs - 2, cs - 2); }
     }
@@ -399,8 +399,8 @@ const VIZ = {
       x.strokeStyle = C.acc; x.setLineDash([2, 3]); x.beginPath(); x.moveTo(now, T); x.lineTo(now, B); x.stroke(); x.setLineDash([]);
       label(x, 'now', now, B + 18, C.acct, 12, 'center'); label(x, w > 620 ? 'forecast · quantile range' : 'forecast', R, B + 18, C.dim, 12, 'right');
       const fp = steps(prog(t, 3.3, 5.6), 24), M = 40, med = u => g(.62 + u * .38) * .9 + 14;
-      [[1, .12], [.55, .22]].forEach(([wd, al]) => {
-        x.fillStyle = `rgba(198,246,78,${al})`; x.beginPath();
+      [[1, .14], [.55, .26]].forEach(([wd, al]) => {
+        x.fillStyle = `rgba(255,107,26,${al})`; x.beginPath();
         const k = Math.floor(M * fp);
         for (let i = 0; i <= k; i++){ const u = i / M, X = now + (R - now) * u; x.lineTo(X, ymap(med(u) + wd * (8 + 70 * u))); }
         for (let i = k; i >= 0; i--){ const u = i / M, X = now + (R - now) * u; x.lineTo(X, ymap(med(u) - wd * (8 + 70 * u))); }
