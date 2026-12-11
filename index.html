@@ -172,12 +172,26 @@ function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let 
 const hash = (a, b = 0) => { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const GL = '#%&*+=/<>|';                                     // ASCII only: Silkscreen has every one, so widths never jump
-let FRAME = 0;
+let FRAME = 0;                                                 // scramble glyphs change 12x a second ('on twos')
 function decode(el, str, p, seed = 1){            // scramble-then-settle text, layout never shifts
-  const n = str.length, k = Math.floor(clamp(p) * n), tail = p >= 1 ? 0 : Math.min(n - k, 7);
+  const n = str.length, k = Math.floor(clamp(p) * n), tail = p >= 1 || p <= 0 ? 0 : Math.min(n - k, 7);   // nothing shows before its turn
   let s = esc(str.slice(0, k));
   for (let i = 0; i < tail; i++){ const ch = str[k + i]; s += ch === ' ' ? ' ' : GL[Math.floor(hash(seed * 31 + k + i, FRAME) * GL.length)]; }
   el.innerHTML = s + '<span class="g">' + esc(str.slice(k + tail)) + '</span>';
+}
+/* motion timing, measured from MONOLITH at 24 fps: states hold 3-4 frames, short strings type at ~15-25 chars/s,
+   a pick holds ~0.6 s then the list leaves row by row, cuts take ~0.8 s. */
+const TYPE_CPS = 24, LINE_STEP = .11;
+const typeDur = str => Math.max(.35, str.length / TYPE_CPS);
+function lines(el, str, t, start){                 // reveal a paragraph one rendered line at a time; returns when it finishes
+  if (el._src !== str){ el._src = str; el.innerHTML = str.split(' ').map(w => `<span>${esc(w)}</span>`).join(' '); el._rows = null; }
+  if (!el._rows || el._w !== el.clientWidth){
+    el._w = el.clientWidth; const rows = []; let top = null;
+    for (const sp of el.children){ if (sp.offsetTop !== top){ rows.push([]); top = sp.offsetTop; } rows[rows.length - 1].push(sp); }
+    el._rows = rows;
+  }
+  el._rows.forEach((r, k) => { const v = t >= start + k * LINE_STEP ? 'visible' : 'hidden'; r.forEach(sp => sp.style.visibility = v); });
+  return start + el._rows.length * LINE_STEP;
 }
 function reveal(el, str, p){ const k = Math.floor(clamp(p) * str.length); el.innerHTML = esc(str.slice(0, k)) + '<span class="g">' + esc(str.slice(k)) + '</span>'; }
 function canvas2d(cv){
@@ -230,13 +244,13 @@ function wordCells(lines){
 const SCENES = [];
 
 // 0 · boot
-SCENES.push({label:'Intro', slug:'intro', dur:4.2, mount(el){
+SCENES.push({label:'Intro', slug:'intro', dur:4.6, mount(el){
   el.className = 'scene boot';
   el.innerHTML = `<div class="log" id="log"></div><canvas id="wm" width="10" height="10" role="img" aria-label="Raazi Faisal"></canvas><div class="bar" id="bar">${'<b></b>'.repeat(14)}</div><p class="intro" id="intro"></p><p class="hint" id="hint">Scroll, swipe or use <kbd>↓</kbd> to explore · <kbd>▶</kbd> plays it as a film</p>`;
   const W = wordCells(['RAAZI', 'FAISAL']), r = rng(7);
-  this.cells = W.cells.map(c => ({c, at: .1 + r() * .9}));
-  this.noise = Array.from({length: 90}, () => [Math.floor(r() * (W.w + 6)) - 3, Math.floor(r() * (W.h + 4)) - 2, r() * .9]);
-  this.W = W; this.barAt = []; let t0 = .9; for (let i = 0; i < 14; i++){ t0 += .02 + r() * .08; this.barAt.push(t0); }
+  this.cells = W.cells.map(c => ({c, at: .2 + r() * 1.1}));
+  this.noise = Array.from({length: 90}, () => [Math.floor(r() * (W.w + 6)) - 3, Math.floor(r() * (W.h + 4)) - 2, .1 + r() * 1.1]);
+  this.W = W; this.barAt = []; let t0 = 1.35; for (let i = 0; i < 14; i++){ t0 += .03 + r() * .1; this.barAt.push(t0); }
   this.log = ['github.com/raazifaisal', 'reading 5 projects', 'retrieval · earth observation', 'evaluation · time series', 'physiological computing'];
 }, update(t, el){
   const cv = el.querySelector('#wm'), W = this.W, cs = 12, gap = 2;
@@ -245,16 +259,16 @@ SCENES.push({label:'Intro', slug:'intro', dur:4.2, mount(el){
   const x = cv.getContext('2d'); x.clearRect(0, 0, cw, ch);
   x.fillStyle = C.fg;
   for (const k of this.cells) if (t >= k.at) x.fillRect((k.c[0] + 3) * cs, (k.c[1] + 2) * cs, cs - gap, cs - gap);
-  for (const n of this.noise) if (t < 1.05 && t > n[2] && hash(n[0] * 13 + n[1], Math.floor(t * 14)) > .55){ x.fillRect((n[0] + 3) * cs, (n[1] + 2) * cs, cs - gap, cs - gap); }
-  el.querySelector('#log').innerHTML = this.log.filter((_, i) => t > .15 + i * .15).map(s => esc(s)).join('<br>');
+  for (const n of this.noise) if (t < 1.35 && t > n[2] && hash(n[0] * 13 + n[1], Math.floor(t * 14)) > .55){ x.fillRect((n[0] + 3) * cs, (n[1] + 2) * cs, cs - gap, cs - gap); }
+  el.querySelector('#log').innerHTML = this.log.filter((_, i) => t > .2 + i * .22).map(s => esc(s)).join('<br>');
   const bars = el.querySelectorAll('#bar b'); bars.forEach((b, i) => b.classList.toggle('f', t >= this.barAt[i]));
-  el.querySelector('#bar').style.visibility = t < 2.1 ? 'visible' : 'hidden';
-  decode(el.querySelector('#intro'), INTRO, prog(t, 1.9, 3.0), 3);
-  el.querySelector('#hint').style.visibility = t > 3.1 && !player.auto ? 'visible' : 'hidden';
+  el.querySelector('#bar').style.visibility = t < 2.75 ? 'visible' : 'hidden';
+  const ie = lines(el.querySelector('#intro'), INTRO, t, 2.6);
+  el.querySelector('#hint').style.visibility = t > ie + .5 && !player.auto ? 'visible' : 'hidden';
 }});
 
 // 1 · index
-const BLINK = .44, BLINK_STEP = .066;                          // MONOLITH: the chosen row flashes ~3 times, then the screen cuts
+const BLINK_STEP = .125, BLINK = 5 * BLINK_STEP, LEAVE = .45;   // 3 flashes held 3 frames each, then rows slide off top-first (MONOLITH)
 SCENES.push({label:'Work', slug:'work', dur:2, live:true, mount(el, o = {}){
   el.className = 'scene idx';
   el.innerHTML = `<h2 class="px" id="h"></h2><div class="rows" role="list">${WORK.map((w, i) => `<button class="row" role="listitem" data-i="${i}"><span class="n">0${i + 1}</span><span>${esc(w.title)}</span><span class="f">${esc(w.proof)}</span>${ARROW}</button>`).join('')}</div>`;
@@ -269,21 +283,22 @@ SCENES.push({label:'Work', slug:'work', dur:2, live:true, mount(el, o = {}){
   if (o.auto != null) this.startAuto(o.auto, 0);
 }, select(i){ if (this.sel) return; this.hl = i; if (reduced) return player.go(i + 2); this.sel = {i, t0: player.lt}; player.dirty = true; },
    move(d){ if (this.sel) return; this.hl = this.hl < 0 ? (d > 0 ? 0 : WORK.length - 1) : clamp(this.hl + d, 0, WORK.length - 1); this.el.querySelectorAll('.row')[this.hl].focus({preventScroll: true}); player.dirty = true; },
-   startAuto(k, t){ this.auto = {k, from: this.hl, t0: t + (this.off ? .5 : 1.4)}; },
+   startAuto(k, t){ this.auto = {k, from: this.hl, t0: t + (this.off ? .5 : 1.5)}; },
    update(t, el){
   this.el = el; const te = t + this.off;
-  decode(el.querySelector('#h'), 'Selected work', prog(te, .1, .7), 9);
+  decode(el.querySelector('#h'), 'Selected work', prog(te, .2, .2 + typeDur('Selected work')), 9);
   let hl = this.hl;
   if (this.auto && !this.sel){                                  // autoplay only: walk the highlight to the next project, then pick it
-    const a = this.auto, dir = Math.sign(a.k - a.from) || 1, n = Math.abs(a.k - a.from), k = Math.floor((t - a.t0) / .32) + 1;
+    const a = this.auto, dir = Math.sign(a.k - a.from) || 1, n = Math.abs(a.k - a.from), k = Math.floor((t - a.t0) / .17) + 1;   // 4 frames per row, as in the film
     hl = t < a.t0 ? a.from : a.from + dir * Math.min(n, k); this.hl = hl;
-    if (t > a.t0 + n * .32 + .3) this.select(a.k);
+    if (t > a.t0 + n * .17 + .35) this.select(a.k);
   }
   let on = true;
-  if (this.sel){ const dt = t - this.sel.t0; hl = this.sel.i; on = Math.floor(dt / BLINK_STEP) % 2 === 0; if (dt >= BLINK && !this.sel.went){ this.sel.went = true; player.go(this.sel.i + 2); } }
+  let leave = -1;
+  if (this.sel){ const dt = t - this.sel.t0; hl = this.sel.i; on = dt >= BLINK || Math.floor(dt / BLINK_STEP) % 2 === 0; leave = dt - BLINK; if (leave >= LEAVE && !this.sel.went){ this.sel.went = true; player.go(this.sel.i + 2); } }
   el.querySelectorAll('.row').forEach((r, i) => {
-    const p = steps(prog(te, .3 + i * .1, .55 + i * .1), 3);
-    r.style.transform = `translateX(${(1 - p) * -48}px)`; r.style.opacity = p > 0 ? 1 : 0;
+    const p = steps(prog(te, .45 + i * .08, .7 + i * .08), 3), q = leave < 0 ? 0 : steps(prog(leave, i * .05, i * .05 + .22), 3);
+    r.style.transform = q ? `translateX(${q * 110}%)` : `translateX(${(1 - p) * -48}px)`; r.style.opacity = p > 0 && q < 1 ? 1 : 0;
     r.classList.toggle('hl', i === hl && on);
   });
 }});
@@ -437,7 +452,7 @@ const VIZ = {
     x.restore();
   },
 };
-WORK.forEach((wk, wi) => SCENES.push({label: wk.short, slug: wk.short.toLowerCase().replace(/[^a-z]+/g, '-'), dur: 8.6, mount(el){
+WORK.forEach((wk, wi) => SCENES.push({label: wk.short, slug: wk.short.toLowerCase().replace(/[^a-z]+/g, '-'), dur: 9.4, mount(el){
   el.className = 'scene rec';
   el.innerHTML = `<div><span class="chip">${esc(wk.field)}</span><h2 class="px" id="t"></h2><p class="sub">${esc(wk.title)}</p><p class="desc" id="d"></p><dl class="facts">${wk.facts.map((f, i) => `<div><dt>${f[0]}</dt><dd id="f${i}"></dd></div>`).join('')}</dl>${wk.repo ? `<a class="repo" id="repo" href="${wk.repo}" target="_blank" rel="noopener">Code on GitHub <span aria-hidden="true">↗</span></a>` : ''}<div class="recnav"><button data-nav="work">← All work</button><button class="next" data-nav="next">Next: ${esc(wi < WORK.length - 1 ? WORK[wi + 1].short : 'Contact')} →</button></div></div><div class="viz"><canvas id="v" role="img" aria-label="${esc(wk.title)}: animated diagram"></canvas></div>`;
   this.st = {};
@@ -448,11 +463,14 @@ WORK.forEach((wk, wi) => SCENES.push({label: wk.short, slug: wk.short.toLowerCas
     crypto.subtle.digest('SHA-256', new TextEncoder().encode(canon)).then(b => { this.st.hex = [...new Uint8Array(b)].map(v => v.toString(16).padStart(2, '0')).join(''); player.dirty = true; });
   }
 }, update(t, el){
-  decode(el.querySelector('#t'), wk.short, prog(t, .1, .7), 40 + wi);
-  reveal(el.querySelector('#d'), wk.hook, steps(prog(t, .6, 1.4), 10));
-  wk.facts.forEach((f, i) => decode(el.querySelector('#f' + i), f[1], prog(t, 1.2 + i * .25, 1.9 + i * .25), 70 + i));
-  const rp = el.querySelector('#repo'); if (rp) rp.style.visibility = t > 2.0 ? 'visible' : 'hidden';
-  const vt = Math.floor(Math.max(0, t - 1.0) * 12) / 12;      // diagrams run 'on twos' at 12 fps, like the films, and start once the text has landed
+  const t1 = .25 + typeDur(wk.short);
+  decode(el.querySelector('#t'), wk.short, prog(t, .25, t1), 40 + wi);
+  let fs = lines(el.querySelector('#d'), wk.hook, t, t1 + .1) + .1;
+  wk.facts.forEach((f, i) => { const a = fs + i * .2; decode(el.querySelector('#f' + i), f[1], prog(t, a, a + Math.min(.9, f[1].length / 60)), 70 + i); });
+  const ready = fs + wk.facts.length * .2 + .5;
+  const rp = el.querySelector('#repo'); if (rp) rp.style.visibility = t > ready ? 'visible' : 'hidden';
+  el.querySelector('.recnav').style.visibility = t > ready ? 'visible' : 'hidden';
+  const vt = Math.floor(Math.max(0, t - t1 - .2) * 12) / 12;  // diagrams run 'on twos' at 12 fps, like the films, and start once the title has landed
   const [x, w, h] = canvas2d(el.querySelector('#v')); VIZ[wk.key](x, w, h, vt, this.st);
 }}));
 
@@ -463,9 +481,9 @@ SCENES.push({label:'Contact', slug:'contact', dur:5.0, mount(el){
   el.innerHTML = `<div class="ticker px" aria-hidden="true"><span id="tk">${esc(unit.repeat(8))}</span></div><div class="card"><p id="c1"></p><div class="links"><a class="primary" href="mailto:raazi.faisal@gmail.com">raazi.faisal@gmail.com</a><a href="RaaziFaisal_Resume.pdf" download>Resume <span aria-hidden="true">PDF ↓</span></a><a href="https://www.linkedin.com/in/raazifaisal" target="_blank" rel="me noopener">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/raazifaisal" target="_blank" rel="me noopener">GitHub <span aria-hidden="true">↗</span></a></div></div>`;
 }, update(t, el){
   el.querySelector('#tk').style.transform = `translateX(${-steps(t / 5, 120) * 900}px)`;
-  el.querySelector('.ticker').style.clipPath = `inset(0 ${(1 - steps(prog(t, 0, .5), 6)) * 100}% 0 0)`;
-  decode(el.querySelector('#c1'), 'Email is the fastest way to reach me. The resume has the full picture.', prog(t, .7, 2.0), 99);
-  el.querySelector('.links').style.visibility = t > 1.9 ? 'visible' : 'hidden';
+  el.querySelector('.ticker').style.clipPath = `inset(0 ${(1 - steps(prog(t, .2, .9), 8)) * 100}% 0 0)`;
+  const ce = lines(el.querySelector('#c1'), 'Email is the fastest way to reach me. The resume has the full picture.', t, 1.0);
+  el.querySelector('.links').style.visibility = t > ce + .25 ? 'visible' : 'hidden';
 }});
 
 /* ---------- player: you move through screens; autoplay is opt-in ---------- */
@@ -475,7 +493,7 @@ chBox.innerHTML = SCENES.map((s, i) => `<button class="ch" style="--d:${i === 1 
 const chBtns = [...chBox.children];
 chBtns.forEach(b => b.addEventListener('click', () => { player.stopAuto(); const i = +b.dataset.i; player.go(i, i === 1 ? {quick: player.cur > 1, hl: player.lastWork} : {}); }));
 const ICON = {pause:'<svg viewBox="0 0 14 14"><path d="M2 1h3v12H2zM9 1h3v12H9z"/></svg>', play:'<svg viewBox="0 0 14 14"><path d="M2 1l4 3v6l-4 3zM7 1l6 6-6 6z"/></svg>'};
-const D = .3;                                                       // dissolve: .3 s to cover, .3 s to reveal
+const DC = .42, DH = .08, DR = .36;                                 // dissolve: cover, hold the full frame for 2 frames, reveal
 
 const player = {
   cur: -1, lt: 0, el: null, auto: false, tr: null, dirty: true, frozen: false, lastWork: -1, advanced: false,
@@ -521,7 +539,7 @@ const player = {
     chBtns.forEach((b, k) => b.style.setProperty('--p', k < this.cur ? 1 : k > this.cur ? 0 : (this.auto && !sc.live ? clamp(this.lt / sc.dur) : 1)));
     const [x, w, h] = canvas2d(fx);
     if (!this.tr) return;
-    const t = this.tr.t, cov = t < D ? t / D : 1 - (t - D) / D, beat = this.tr.to === N - 1 || (this.tr.to === 1 && this.tr.from === 0), c = 26;
+    const t = this.tr.t, cov = t < DC ? t / DC : t < DC + DH ? 1 : 1 - (t - DC - DH) / DR, beat = this.tr.to === N - 1 || (this.tr.to === 1 && this.tr.from === 0), c = 26;
     for (let gy = 0; gy * c < h; gy++) for (let gx = 0; gx * c < w; gx++){
       const v = hash(gx * 7 + 1, gy * 13 + 5);
       if (v < cov){ x.fillStyle = beat ? (v > cov - .035 ? C.bg : C.acc) : (v > cov - .035 ? C.acc : C.bg); x.fillRect(gx * c, gy * c, c, c); }
@@ -534,8 +552,8 @@ function frame(now){
   const sc = SCENES[player.cur];
   if (player.tr){
     player.tr.t += dt;
-    if (player.tr.t >= D && !player.tr.done){ player.tr.done = true; player.mount(player.tr.to, player.tr.o); }
-    if (player.tr.t >= 2 * D) player.tr = null;
+    if (player.tr.t >= DC && !player.tr.done){ player.tr.done = true; player.mount(player.tr.to, player.tr.o); }
+    if (player.tr.t >= DC + DH + DR) player.tr = null;
     player.dirty = true;
   }
   if (!player.frozen){
@@ -543,7 +561,7 @@ function frame(now){
     if (moving){ player.lt += dt; player.dirty = true; }
     if (player.auto && !player.tr && !sc.live && player.lt >= sc.dur && !player.advanced){ player.advanced = true; player.autoAdvance(); }
   }
-  if (player.dirty){ FRAME = Math.floor(player.lt * 18); player.render(); player.dirty = false; }
+  if (player.dirty){ FRAME = Math.floor(player.lt * 12); player.render(); player.dirty = false; }
   requestAnimationFrame(frame);
 }
 
