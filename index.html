@@ -2,573 +2,511 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raazi Faisal</title>
 <meta name="description" content="Raazi Faisal: software engineer in Bangalore building AI products end to end.">
 <meta property="og:title" content="Raazi Faisal">
-<meta property="og:description" content="I build AI products end to end, and I care about the systems underneath them.">
-<meta name="theme-color" content="#0b0d0c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0d0c'/%3E%3Crect x='9' y='9' width='14' height='14' rx='1.5' fill='none' stroke='%23d6a84e' stroke-width='2'/%3E%3Cpath d='M12 5v4M16 5v4M20 5v4M12 23v4M16 23v4M20 23v4M5 12h4M5 16h4M5 20h4M23 12h4M23 16h4M23 20h4' stroke='%23d6a84e' stroke-width='1.6'/%3E%3C/svg%3E">
+<meta property="og:description" content="Software engineer in Bangalore. Entity resolution, satellite-radar evidence, LM verifiers, glucose forecasting, heart-rate-aware explanations.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raazifaisal.github.io/">
+<meta property="og:image" content="https://raazifaisal.github.io/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#131316">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%230e0e10'/%3E%3Cpath d='M1 1h4v1H1zM1 2h1v5H1zM5 2h1v2H5zM2 4h3v1H2zM4 5h1v1H4zM5 6h1v1H5z' fill='%23ff6b1a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* The page is a matte-black PCB.
-   U1 hero: name + 300 mm wafer. U3–U7: selected work as packaged parts, each die window drawing its field.
-   U8–U10: unpopulated (DNP) footprints going through stencil print and reflow = "great stuff brewing". J1: connector. */
 :root{
-  --mask:#0b0d0c; --mask-2:#111412; --mask-3:#181c19; --line:#262b27; --line-2:#343a35;
-  --silk:#ece7da; --silk-dim:#a7a296; --gold:#d6a84e; --gold-ink:#1a1305; --copper:#c8743f; --led:#ffb547;
-  --display:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --ease-out:cubic-bezier(.2,.7,.2,1);
-  color-scheme:dark;
+  /* OKLCH lightness ladder taken from the reference films: page L.19, surface L.22, raised L.28, line L.32 */
+  --bg:#131316; --bg2:#1b1b1f; --raised:#27272c; --line:#33333a; --line2:#46464e;
+  --fg:#ecebe5; --fg2:#d2d1ca; --dim:#b6b5ae;          /* dim clears APCA Lc 60 on the surface, for 12px labels */
+  --acc:#ff6b1a; --acct:#ff9a5c; --ink:#0b0b0c;        /* acc = surfaces and marks only; acct = small orange text */
+  --pad:28px; --top:56px; --bar:76px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-html,body{margin:0}
-body{background:var(--mask);color:var(--silk);font:400 17px/1.6 var(--display);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg)}
+body{font:14px/1.65 'JetBrains Mono',ui-monospace,Menlo,monospace;overflow:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
-.wrap{max-width:1280px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.silk{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--silk-dim)}
-.skip{position:absolute;left:12px;top:-60px;background:var(--gold);color:var(--gold-ink);padding:10px 14px;border-radius:4px;font:600 14px var(--display);text-decoration:none;z-index:20}
-.skip:focus{top:calc(env(safe-area-inset-top,0px) + 12px)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.px{font-family:'Silkscreen',ui-monospace,monospace;font-weight:400;letter-spacing:.01em}
+.g{color:transparent}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* nav */
-.nav{position:absolute;inset:0 0 auto;z-index:5;padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
-.nav .wrap{display:flex;align-items:center;gap:24px}
-.mark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;font:700 15px var(--display);font-variation-settings:"wdth" 125;letter-spacing:.04em}
-.mark svg{width:30px;height:30px}
-.nav nav{display:flex;gap:4px;margin-left:auto}
-.nav nav a{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--silk-dim);padding:14px 12px;border-radius:4px;transition:color .15s var(--ease-out)}
-.nav nav a:hover{color:var(--silk)}
-.rev{border:1px solid var(--line-2);padding:4px 8px;border-radius:3px}
-@media (max-width:640px){.rev{display:none}.nav nav a{padding:14px 8px}}
+/* frame */
+.top{position:fixed;inset:0 0 auto 0;height:var(--top);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);z-index:5}
+.brand{font-size:15px;text-decoration:none;opacity:0;transition:opacity .2s steps(3)}
+.brand.on{opacity:1}
+.where{color:var(--dim);font-size:12px}
+.screen{position:fixed;left:0;right:0;top:var(--top);bottom:var(--bar);padding:0 var(--pad)}
+.scene{position:absolute;inset:0 var(--pad)}
+#fx{position:fixed;left:0;right:0;top:var(--top);bottom:var(--bar);width:100%;height:calc(100% - var(--top) - var(--bar));pointer-events:none;z-index:4}
 
-/* hero */
-.hero{position:relative;overflow:hidden;padding-top:calc(env(safe-area-inset-top,0px) + 120px);padding-bottom:40px;isolation:isolate}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);align-items:center;gap:24px}
-.hero-copy{position:relative;z-index:2;min-width:0}
-h1{margin:22px 0 28px;font-weight:850;font-variation-settings:"wdth" 125;font-size:clamp(64px,12.4vw,196px);line-height:.84;letter-spacing:-.015em;text-transform:uppercase}
-h1 span{display:block}
-h1 span:last-child{padding-left:.42em;color:var(--mask);-webkit-text-stroke:2px var(--silk);paint-order:stroke fill}
-.lede{max-width:34ch;font-size:clamp(19px,1.9vw,24px);line-height:1.4;margin:0}
-.lede em{font-style:normal;color:var(--gold)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:4px;font:600 15px var(--display);font-variation-settings:"wdth" 110;text-decoration:none;letter-spacing:.01em;transition:background-color .15s,border-color .15s,color .15s,transform .15s}
-.btn:active{transform:scale(.98)}
-.btn-gold{background:var(--gold);color:var(--gold-ink)}
-.btn-gold:hover{background:#e4b95f}
-.btn-line{border:1px solid var(--line-2);color:var(--silk)}
-.btn-line:hover{border-color:var(--gold);color:var(--gold)}
-.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
-.wafer-wrap{position:relative;width:min(620px,100%);aspect-ratio:1;justify-self:end;margin-right:-6%}
-#wafer{width:100%;height:100%;display:block}
-.sheen{position:absolute;inset:2%;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:.55;
-  background:conic-gradient(from 0deg,transparent 0 8%,rgba(255,255,255,.16) 14%,transparent 22% 40%,rgba(120,210,255,.14) 48%,transparent 56% 70%,rgba(255,200,120,.16) 78%,transparent 86%)}
-@keyframes spin{to{transform:rotate(1turn)}}
+/* player */
+.player{position:fixed;inset:auto 0 0 0;height:var(--bar);display:flex;align-items:center;gap:18px;padding:0 var(--pad);border-top:1px solid var(--line);background:var(--bg);z-index:6}
+.pp{width:40px;height:40px;border:1px solid var(--line2);background:none;display:grid;place-items:center;flex:none}
+.pp:hover{border-color:var(--fg)}
+.pp svg{width:14px;height:14px;fill:currentColor}
+.chapters{flex:1;display:flex;gap:4px;min-width:0;height:100%}
+.ch{position:relative;flex:var(--d) 1 0;min-width:0;background:none;border:0;padding:16px 0 0;text-align:left;color:var(--dim);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch::before,.ch i{content:"";position:absolute;left:0;top:12px;height:3px}
+.ch::before{right:0;background:var(--line)}
+.ch i{width:calc(var(--p,0)*100%);background:var(--acc)}
+.ch.on{color:var(--fg)}
+.ch:hover{color:var(--fg)}
+.tc{flex:none;color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+
+/* boot */
+.boot{display:grid;place-items:center;align-content:center;gap:28px;text-align:center}
+.boot canvas{width:min(78vw,720px);height:auto;image-rendering:pixelated}
+.boot .log{position:absolute;left:0;top:8px;text-align:left;font-size:12px;line-height:1.7;color:var(--dim)}
+.boot .bar{display:flex;gap:4px;width:min(78vw,360px)}
+.boot .bar b{flex:1;height:10px;border:1px solid var(--line2)}
+.boot .bar b.f{background:var(--fg);border-color:var(--fg)}
+.boot .intro{max-width:58ch;color:var(--fg2);font-size:15px;min-height:5em;margin:0}
+
+/* index */
+.idx{display:flex;flex-direction:column;justify-content:center;max-width:1100px}
+.idx h2{font-size:clamp(26px,3.4vw,44px);margin:0 0 28px;font-weight:400;line-height:1}
+.rows{display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,.62fr) 20px;gap:16px;align-items:center;text-align:left;background:var(--raised);border:0;padding:13px 16px;color:var(--fg);font-size:14px}
+.row .n,.row .f{color:var(--dim)}
+.row .f{font-size:12px;font-variant-numeric:tabular-nums}
+.row.hl{background:var(--acc);color:var(--ink);font-weight:700}
+.row.hl .n,.row.hl .f{color:var(--ink)}
+.row svg{width:10px;height:10px;fill:currentColor;justify-self:end}
+
+/* project record */
+.rec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center;height:100%}
+.chip{display:inline-block;background:var(--acc);color:var(--ink);font-size:12px;font-weight:700;padding:1px 7px;text-transform:uppercase;letter-spacing:.04em}
+.rec h2{font-size:clamp(30px,4.4vw,64px);line-height:1;margin:16px 0 14px;font-weight:400;text-transform:uppercase}
+.rec .sub{margin:0 0 10px;color:var(--fg);font-size:15px;font-weight:500}
+.rec .desc{color:var(--fg2);margin:0;max-width:52ch;font-size:15px}
+.facts{margin:22px 0 0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.facts dt{color:var(--dim)}
+.facts dd{margin:0}
+.repo{display:inline-flex;gap:8px;margin-top:18px;border:1px solid var(--line2);padding:8px 14px;text-decoration:none;font-size:13px}
+.repo:hover{background:var(--fg);color:var(--ink);border-color:var(--fg)}
+.viz{position:relative;height:min(64vh,540px);border:1px solid var(--line);background:var(--bg2)}
+.viz canvas{position:absolute;inset:0;width:100%;height:100%}
+
+/* end */
+.end{display:flex;flex-direction:column;justify-content:center;gap:40px;overflow:hidden}
+.ticker{position:relative;left:calc(-1*var(--pad));width:calc(100% + 2*var(--pad));background:var(--acc);color:var(--ink);font-size:clamp(22px,3vw,38px);line-height:1;padding:12px 0;white-space:nowrap;overflow:hidden}
+.ticker span{display:inline-block}
+.end .card{display:grid;gap:18px;max-width:640px}
+.end .card p{margin:0;color:var(--fg2)}
+.end .links{display:flex;gap:10px;flex-wrap:wrap}
+.end .links a{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line2);padding:10px 16px;text-decoration:none}
+.end .links a:hover{background:var(--fg);color:var(--ink);border-color:var(--fg)}
+.end .links a.primary{background:var(--acc);color:var(--ink);border-color:var(--acc);font-weight:700}
+.end .links a.primary:hover{background:var(--fg);border-color:var(--fg)}
+
 @media (max-width:860px){
-  .hero{padding-top:calc(env(safe-area-inset-top,0px) + 96px)}
-  .hero-grid{grid-template-columns:minmax(0,1fr)}
-  .wafer-wrap{order:-1;width:min(420px,86%);justify-self:center;margin:0 0 8px}
-  h1 span:last-child{padding-left:0}
+  :root{--pad:18px;--bar:64px}
+  .rec{grid-template-columns:1fr;align-content:start;gap:18px;overflow:auto;padding-bottom:12px}
+  .rec h2{margin:10px 0 12px}
+  .viz{height:50vh;min-height:320px;flex:none}
+  .row{grid-template-columns:32px minmax(0,1fr) 14px}
+  .row .f{display:none}
+  .ch{font-size:0}
+  .ch.on{font-size:12px;flex-grow:calc(var(--d) * 3)}
+  .tc{display:none}
+  .boot .log{display:none}
 }
-
-/* trace band */
-.band{display:block;width:100%;height:120px;margin-top:24px}
-.trace{fill:none;stroke:var(--line-2);stroke-width:2;stroke-linejoin:round}
-.trace.gold{stroke:rgba(214,168,78,.38)}
-.pulse{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:18 var(--len);stroke-dashoffset:calc(var(--len) + 18px);opacity:0}
-@keyframes run{from{stroke-dashoffset:calc(var(--len) + 18px)}to{stroke-dashoffset:0}}
-.via{fill:var(--mask);stroke:var(--gold);stroke-width:2}
-.pad{fill:var(--gold);opacity:.85}
-
-/* section heads */
-section{position:relative}
-.sec{padding-block:104px}
-#work{padding-top:64px}
-#brewing{padding-block:136px 120px}
-.sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 24px;margin-bottom:48px;border-bottom:1px solid var(--line);padding-bottom:18px}
-h2{margin:8px 0 0;font-weight:800;font-variation-settings:"wdth" 125;font-size:clamp(40px,6vw,84px);line-height:.9;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
-.sec-head p{margin:0;color:var(--silk-dim);max-width:36ch;font-size:15px}
-@media (max-width:640px){.sec{padding-block:76px}.sec-head{grid-template-columns:minmax(0,1fr)}}
-
-/* selected work: packaged parts */
-.parts{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 40px}
-.part{min-width:0}
-.part.w7{grid-column:span 7}.part.w5{grid-column:span 5}
-.part.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
-.part.wide .part-body{padding-top:0}
-@media (max-width:900px){.parts{grid-template-columns:minmax(0,1fr);gap:44px}.part.w7,.part.w5{grid-column:auto}.part.wide{display:block}.part.wide .part-body{padding-top:22px}}
-.pkg{position:relative;margin:0 12px;background:linear-gradient(180deg,#161a18,#111412);border:1px solid var(--line-2);border-radius:6px;padding:14px 14px 16px;transition:border-color .2s var(--ease-out)}
-.pkg::before,.pkg::after{content:"";position:absolute;top:28px;bottom:28px;width:11px;opacity:.55;transition:opacity .2s var(--ease-out);
-  background:repeating-linear-gradient(180deg,var(--gold) 0 5px,transparent 5px 15px)}
-.pkg::before{left:-12px;border-radius:2px 0 0 2px}.pkg::after{right:-12px;border-radius:0 2px 2px 0}
-.part:hover .pkg,.part:focus-within .pkg{border-color:rgba(214,168,78,.55)}
-.part:hover .pkg::before,.part:hover .pkg::after,.part:focus-within .pkg::before,.part:focus-within .pkg::after{opacity:1}
-.pkg-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-.pkg-top .des{display:inline-flex;align-items:center;gap:8px}
-.pkg-top .des::before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid var(--gold)}
-.die-win{position:relative;aspect-ratio:16/10;background:#080a09;border:1px solid var(--line);border-radius:3px;overflow:hidden}
-.die-win canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.die-win::after{content:"";position:absolute;inset:6px;border:1px dashed rgba(236,231,218,.07);border-radius:2px;pointer-events:none}
-.part-body{padding:22px 12px 0}
-.field{color:var(--gold);margin:0 0 10px}
-.part h3{margin:0 0 12px;font-weight:780;font-variation-settings:"wdth" 118;font-size:clamp(24px,2.3vw,32px);line-height:1.02;letter-spacing:-.005em;text-wrap:balance}
-.part.w5 h3{font-size:clamp(24px,2vw,28px)}
-.part p{margin:0 0 18px;color:var(--silk);max-width:60ch;font-size:16px}
-.specs{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
-.specs dt,.specs dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}
-.specs dt{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--silk-dim);padding-right:18px;padding-top:11px}
-.specs dd{font-size:14.5px}
-
-/* brewing: DNP footprints through stencil + reflow */
-.brew-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:start}
-@media (max-width:900px){.brew-grid{grid-template-columns:minmax(0,1fr)}}
-.brew-copy p.sub{margin:0 0 28px;color:var(--silk-dim);max-width:40ch;font-size:18px}
-.scope{background:#0a0c0b;border:1px solid var(--line-2);border-radius:6px;overflow:hidden}
-.scope-top{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
-.scope canvas{display:block;width:100%;aspect-ratio:16/9}
-.scope-read{display:flex;gap:18px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line)}
-.scope-read b{color:var(--silk);font-weight:500}
-.board{position:relative;aspect-ratio:5/4;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;background:#0d110f}
-.board canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-
-footer{padding-block:40px calc(env(safe-area-inset-bottom,0px) + 40px)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-footer{border-top:1px solid var(--line);color:var(--silk-dim)}
-footer .gh{color:var(--silk);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center;transition:text-decoration-color .2s var(--ease-out)}
-footer .gh:hover{text-decoration-color:var(--silk)}
-
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="mark" href="#top" aria-label="Raazi Faisal, back to top">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="9" width="14" height="14" rx="1.5" fill="none" stroke="#d6a84e" stroke-width="1.8"/><path d="M12 4v5M16 4v5M20 4v5M12 23v5M16 23v5M20 23v5M4 12h5M4 16h5M4 20h5M23 12h5M23 16h5M23 20h5" stroke="#d6a84e" stroke-width="1.4"/><circle cx="12.5" cy="12.5" r="1.3" fill="#d6a84e"/></svg>
-      RF
-    </a>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#brewing">Brewing</a>
-      <a href="https://github.com/raazifaisal" rel="me">GitHub</a>
-    </nav>
-  </div>
+<header class="top">
+  <a class="brand px" href="#" id="brand" aria-label="Raazi Faisal, back to start">Raazi Faisal</a>
+  <span class="where" id="where" aria-hidden="true"></span>
 </header>
 
-<main id="main">
-  <section class="hero" id="top" aria-labelledby="name">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <h1 id="name"><span>Raazi</span><span>Faisal</span></h1>
-        <p class="lede">Software engineer in Bangalore. I build AI products end to end, and I care about the compilers, GPUs and systems underneath them.</p>
-      </div>
-      <div class="wafer-wrap" id="waferWrap" aria-hidden="true">
-        <canvas id="wafer"></canvas>
-        <div class="sheen"></div>
-      </div>
-    </div>
-    <svg class="band" id="band" aria-hidden="true"></svg>
-  </section>
+<main class="screen" id="screen" aria-live="off"></main>
+<canvas id="fx" aria-hidden="true"></canvas>
 
-  <section class="sec" id="work" aria-labelledby="h-work">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <h2 id="h-work">Selected work</h2>
-      </div>
-      <div class="parts">
-        <article class="part w7 rv">
-          <div class="pkg">
-            <div class="pkg-top"><span class="silk des">U3</span><span class="silk">Information retrieval</span></div>
-            <div class="die-win"><canvas data-viz="er" aria-hidden="true"></canvas></div>
-          </div>
-          <div class="part-body">
-            <h3>Entity resolution for business records</h3>
-            <p>An entity-resolution system that decides which messy business records describe the same company. Dense and lexical retrieval propose candidates, a gradient-boosted pruner and a two-stage ranker narrow them down, calibration sets the threshold, and a small language model gets the final veto.</p>
-            <dl class="specs"><dt>Result</dt><dd>0.985 macro-F0.5 on a competition leaderboard</dd><dt>Stack</dt><dd>Bi-encoders · TF-IDF · LightGBM · XGBoost · LoRA verifier</dd></dl>
-          </div>
-        </article>
-        <article class="part w5 rv">
-          <div class="pkg">
-            <div class="pkg-top"><span class="silk des">U4</span><span class="silk">Earth observation</span></div>
-            <div class="die-win"><canvas data-viz="sar" aria-hidden="true"></canvas></div>
-          </div>
-          <div class="part-body">
-            <h3>Disaster evidence from satellite radar</h3>
-            <p>Independent evidence of what a disaster did to industrial sites. Radar backscatter from Sentinel-1 and NISAR and night-time lights from VIIRS feed a deterministic engine, and every report is canonically hashed so anyone can check it later.</p>
-            <dl class="specs"><dt>Sensors</dt><dd>Sentinel-1 · NISAR · VIIRS</dd><dt>Stack</dt><dd>Python · Earth Engine · Cloud Run · RFC 8785 hashing</dd></dl>
-          </div>
-        </article>
-        <article class="part w5 rv">
-          <div class="pkg">
-            <div class="pkg-top"><span class="silk des">U5</span><span class="silk">Language-model evaluation</span></div>
-            <div class="die-win"><canvas data-viz="mem" aria-hidden="true"></canvas></div>
-          </div>
-          <div class="part-body">
-            <h3>Verifiers for edited knowledge in language models</h3>
-            <p>Test environments with machine-checked answers for models that answer from a knowledge base: does the model follow a valid update, reject a corrupted record, and keep a deleted fact deleted? Every item carries a reference program, a sandboxed checker scores each answer deterministically with no model as judge, and every build re-verifies the whole answer key. Stores come from FDA drug-label rules (16,800 items) and real Wikidata constraints (15,594 items). The grader also caught a flaw in its own answer key that frontier models exposed, and I fixed it.</p>
-            <dl class="specs"><dt>Result</dt><dd>Separates training recipes (100% vs 3% of edits followed) and models (0.67–0.78 from the record alone, 0.98 given the rules)</dd><dt>Stack</dt><dd>Python AST sandbox · PyTorch · LoRA · Qwen2.5 · Kubernetes</dd></dl>
-          </div>
-        </article>
-        <article class="part w7 rv">
-          <div class="pkg">
-            <div class="pkg-top"><span class="silk des">U6</span><span class="silk">Clinical time series</span></div>
-            <div class="die-win"><canvas data-viz="glu" aria-hidden="true"></canvas></div>
-          </div>
-          <div class="part-body">
-            <h3>Glucose forecasting with uncertainty</h3>
-            <p>A Temporal Fusion Transformer that forecasts blood glucose with quantile outputs, giving a likely range for each step ahead, paired with a rule-based risk classifier and served behind an API.</p>
-            <dl class="specs"><dt>Stack</dt><dd>PyTorch · TFT · Flask</dd></dl>
-          </div>
-        </article>
-        <article class="part wide rv">
-          <div class="pkg">
-            <div class="pkg-top"><span class="silk des">U7</span><span class="silk">Physiological computing</span></div>
-            <div class="die-win"><canvas data-viz="ppg" aria-hidden="true"></canvas></div>
-          </div>
-          <div class="part-body">
-            <h3>Explanations adapted to heart rate</h3>
-            <p>An assistant that adjusts how it explains things to the reader’s state. A watch streams heart rate and HRV to the phone every two seconds, a stress score is computed on the device, and a retrieval-augmented model shapes its answers to match.</p>
-            <dl class="specs"><dt>Stack</dt><dd>Swift · HealthKit · watchOS · RAG</dd></dl>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
+<nav class="player" aria-label="Film controls">
+  <button class="pp" id="pp" aria-label="Pause"></button>
+  <div class="chapters" id="chapters"></div>
+  <span class="tc" id="tc" aria-hidden="true"></span>
+</nav>
 
-  <section class="sec" id="brewing" aria-labelledby="h-brew">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <h2 id="h-brew">Great stuff brewing</h2>
-      </div>
-      <div class="brew-grid">
-        <div class="brew-copy rv">
-          <p class="sub">Work in progress. On a circuit board, DNP ("do not populate") marks a footprint whose part isn’t fitted yet.</p>
-          <div class="scope">
-            <div class="scope-top"><span class="silk">Reflow profile · SAC305</span><span class="silk" id="zone">Stencil print</span></div>
-            <canvas id="profile" aria-hidden="true"></canvas>
-            <div class="scope-read silk" aria-hidden="true"><span>T <b id="tread">25 °C</b></span><span>Liquidus <b>217 °C</b></span><span>Peak <b>245 °C</b></span></div>
-          </div>
-        </div>
-        <div class="board rv" aria-hidden="true"><canvas id="board"></canvas></div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>Raazi Faisal, Bangalore</span>
-    <a class="gh" href="https://github.com/raazifaisal" rel="me">github.com/raazifaisal</a>
-  </div>
-</footer>
+<!-- Same content as plain text for screen readers and no-JS readers -->
+<section class="sr" aria-label="Portfolio text">
+  <h1>Raazi Faisal</h1>
+  <p>Software engineer in Bangalore. I build AI products end to end, and I care about the compilers, GPUs and systems underneath them.</p>
+  <h2>Selected work</h2>
+  <div id="srwork"></div>
+  <h2>Contact</h2>
+  <p><a href="mailto:raazi.faisal@gmail.com">raazi.faisal@gmail.com</a> · <a href="RaaziFaisal_Resume.pdf">Resume (PDF)</a> · <a href="https://www.linkedin.com/in/raazifaisal">LinkedIn</a> · <a href="https://github.com/raazifaisal">GitHub</a></p>
+</section>
+<noscript><style>body{overflow:auto}.player,.top,#fx{display:none}.sr{position:static;width:auto;height:auto;clip:auto;white-space:normal;padding:28px;max-width:70ch}</style></noscript>
 
 <script>
-document.documentElement.classList.add("js");
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const SVGNS = "http://www.w3.org/2000/svg";
-const mk = (tag, attrs) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
-const C = { ink: "#ece7da", muted: "#a7a296", dim: "#5d615a", rule: "#262b27", gold: "#d6a84e", led: "#ffb547", copper: "#c8743f" };
+(() => {
+'use strict';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = {bg:css('--bg'), bg2:css('--bg2'), raised:css('--raised'), line:css('--line'), line2:css('--line2'), fg:css('--fg'), fg2:css('--fg2'), dim:css('--dim'), acc:css('--acc'), acct:css('--acct'), ink:css('--ink')};
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MONO = "'JetBrains Mono', ui-monospace, monospace";
 
-/* ---------- wafer ---------- */
-const wrap = document.getElementById("waferWrap"), cv = document.getElementById("wafer");
-function drawWafer(){
-  const css = wrap.clientWidth; if (!css) return;
-  const dpr = Math.min(2, window.devicePixelRatio || 1), S = Math.round(css * dpr);
-  cv.width = S; cv.height = S;
-  const g = cv.getContext("2d"), c = S / 2, R = S * 0.47;
-  const base = g.createRadialGradient(c - R * .3, c - R * .35, R * .1, c, c, R);
-  base.addColorStop(0, "#2a2f36"); base.addColorStop(1, "#121418");
-  g.beginPath(); g.arc(c, c, R, 0, Math.PI * 2); g.fillStyle = base; g.fill();
-  g.save(); g.beginPath(); g.arc(c, c, R * 0.985, 0, Math.PI * 2); g.clip();
-  const dw = R / 8.6, dh = dw * 0.78, gap = dw * 0.07;
-  const cols = Math.ceil((2 * R) / (dw + gap)) + 2, rows = Math.ceil((2 * R) / (dh + gap)) + 2;
-  const ox = c - (cols * (dw + gap)) / 2, oy = c - (rows * (dh + gap)) / 2;
-  const edge = R * 0.955; let best = null;
-  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-    const x = ox + i * (dw + gap), y = oy + j * (dh + gap);
-    const inside = [[x, y], [x + dw, y], [x, y + dh], [x + dw, y + dh]].filter(([px, py]) => Math.hypot(px - c, py - c) < edge).length;
-    if (!inside) continue;
-    const mx = x + dw / 2 - c, my = y + dh / 2 - c, r = Math.hypot(mx, my) / R, a = Math.atan2(my, mx);
-    const wave = Math.sin(a * 2 + r * 3.4), bronze = Math.max(0, Math.cos(a + 2.2)) * r;
-    const hue = (198 + wave * 34) * (1 - bronze) + 32 * bronze;
-    const light = 26 + 12 * Math.cos(a - 0.8) * (0.4 + r * 0.6) + (1 - r) * 7;
-    const full = inside === 4;
-    g.globalAlpha = full ? 1 : 0.38;
-    g.fillStyle = `hsl(${hue} ${full ? 30 + bronze * 14 : 18}% ${light}%)`;
-    g.fillRect(x, y, dw, dh);
-    if (full) {
-      g.fillStyle = "rgba(255,255,255,.10)"; g.fillRect(x + dw * .08, y + dh * .12, dw * .46, dh * .34); g.fillRect(x + dw * .60, y + dh * .12, dw * .30, dh * .74);
-      g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(x + dw * .08, y + dh * .56, dw * .46, dh * .30);
-      const score = Math.hypot(mx - R * .28, my + R * .18);
-      if (!best || score < best.s) best = { s: score, x, y };
-    }
-  }
-  g.globalAlpha = 1; g.restore();
-  if (best) {
-    g.lineWidth = 2.2 * dpr; g.strokeStyle = C.gold; g.strokeRect(best.x - 1.5 * dpr, best.y - 1.5 * dpr, dw + 3 * dpr, dh + 3 * dpr);
-  }
-  g.lineWidth = 1.5 * dpr; g.strokeStyle = "rgba(255,255,255,.12)"; g.beginPath(); g.arc(c, c, R, 0, Math.PI * 2); g.stroke();
-  g.globalCompositeOperation = "destination-out"; g.beginPath(); g.arc(c, c + R, R * 0.028, 0, Math.PI * 2); g.fill(); g.globalCompositeOperation = "source-over";
+/* ---------- helpers ---------- */
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const steps = (p, n) => Math.floor(p * n) / n;                 // stepped easing, the films never tween smoothly
+function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const hash = (a, b = 0) => { let h = (a * 374761393 + b * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const GL = '#%&*+=/<>|';                                     // ASCII only: Silkscreen has every one, so widths never jump
+let FRAME = 0;
+function decode(el, str, p, seed = 1){            // scramble-then-settle text, layout never shifts
+  const n = str.length, k = Math.floor(clamp(p) * n), tail = p >= 1 ? 0 : Math.min(n - k, 7);
+  let s = esc(str.slice(0, k));
+  for (let i = 0; i < tail; i++){ const ch = str[k + i]; s += ch === ' ' ? ' ' : GL[Math.floor(hash(seed * 31 + k + i, FRAME) * GL.length)]; }
+  el.innerHTML = s + '<span class="g">' + esc(str.slice(k + tail)) + '</span>';
+}
+function reveal(el, str, p){ const k = Math.floor(clamp(p) * str.length); el.innerHTML = esc(str.slice(0, k)) + '<span class="g">' + esc(str.slice(k)) + '</span>'; }
+function canvas2d(cv){
+  const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)){ cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+  const x = cv.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); return [x, w, h];
+}
+function label(x, s, X, Y, col = C.dim, size = 12, align = 'left'){ x.font = `${size}px ${MONO}`; x.fillStyle = col; x.textAlign = align; x.textBaseline = 'alphabetic'; x.fillText(s, X, Y); }
+const ARROW = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 0l6 5-6 5z"/></svg>';
+
+/* ---------- the work (same facts as the old homepage, nothing invented) ---------- */
+const WORK = [
+  {key:'er', field:'Information retrieval', short:'Entity resolution', title:'Entity resolution for business records',
+   hook:'Decides which messy business records describe the same company: retrieval proposes, rankers narrow, and a small language model has the final veto.', proof:'0.985 macro-F0.5',
+   desc:'Decides which messy business records describe the same company. Dense and lexical retrieval propose candidates, a gradient-boosted pruner and a two-stage ranker narrow them down, calibration sets the threshold, and a small language model gets the final veto.',
+   facts:[['Result','0.985 macro-F0.5 on a competition leaderboard'],['Stack','Bi-encoders · TF-IDF · LightGBM · XGBoost · LoRA verifier']]},
+  {key:'sar', field:'Earth observation', short:'Satellite radar', title:'Disaster evidence from satellite radar',
+   hook:'Independent, checkable evidence of what a disaster did to industrial sites, from satellite radar and night-time lights.', proof:'Sentinel-1 · NISAR · VIIRS',
+   desc:'Independent evidence of what a disaster did to industrial sites. Radar backscatter from Sentinel-1 and NISAR and night-time lights from VIIRS feed a deterministic engine, and every report is canonically hashed so anyone can check it later.',
+   facts:[['Sensors','Sentinel-1 · NISAR · VIIRS'],['Stack','Python · Earth Engine · Cloud Run · RFC 8785 hashing']]},
+  {key:'ver', field:'Language-model evaluation', short:'LM verifiers', title:'Verifiers for edited knowledge in language models',
+   hook:'Machine-checked test environments for models that answer from an edited knowledge base. No model acts as judge.', proof:'32,394 checked items',
+   desc:'Test environments with machine-checked answers: does a model follow a valid knowledge update, reject a corrupted record, keep a deleted fact deleted? A sandboxed checker scores every answer deterministically, no model as judge, over 16,800 FDA-label and 15,594 Wikidata items. The grader even caught a flaw in its own answer key.',
+   facts:[['Result','Separates training recipes (100% vs 3% of edits followed) and models (0.67–0.78 from the record alone, 0.98 given the rules)'],['Stack','Python AST sandbox · PyTorch · LoRA · Qwen2.5 · Kubernetes']]},
+  {key:'tft', field:'Clinical time series', short:'Glucose forecast', title:'Glucose forecasting with uncertainty',
+   hook:'Forecasts blood glucose as a likely range for every step ahead, not a single guess.', proof:'quantile forecasts',
+   desc:'A Temporal Fusion Transformer that forecasts blood glucose with quantile outputs, giving a likely range for each step ahead, paired with a rule-based risk classifier and served behind an API.',
+   facts:[['Stack','PyTorch · TFT · Flask']]},
+  {key:'hrv', field:'Physiological computing', short:'Heart-rate aware', title:'Explanations adapted to heart rate',
+   hook:'An assistant that changes how it explains things when the reader’s heart rate says they are stressed.', proof:'HRV every 2 s',
+   desc:'An assistant that adjusts how it explains things to the reader’s state. A watch streams heart rate and HRV to the phone every two seconds, a stress score is computed on the device, and a retrieval-augmented model shapes its answers to match.',
+   facts:[['Stack','Swift · HealthKit · watchOS · RAG']], repo:'https://github.com/raazifaisal/AdaptiveStudyCompanion'},
+];
+const INTRO = 'Software engineer in Bangalore. I build AI products end to end, and I care about the compilers, GPUs and systems underneath them.';
+document.getElementById('srwork').innerHTML = WORK.map(w => `<h3>${esc(w.title)}</h3><p>${esc(w.field)}. ${esc(w.desc)}</p>${w.facts.map(f => `<p>${f[0]}: ${esc(f[1])}</p>`).join('')}${w.repo ? `<p><a href="${w.repo}">Code on GitHub</a></p>` : ''}`).join('');
+
+/* ---------- pixel wordmark (5x7 bitmap, so every cell lands on the grid) ---------- */
+const FONT = {
+  R:['11110','10001','10001','11110','10100','10010','10001'], A:['01110','10001','10001','11111','10001','10001','10001'],
+  Z:['11111','00001','00010','00100','01000','10000','11111'], I:['11111','00100','00100','00100','00100','00100','11111'],
+  F:['11111','10000','10000','11110','10000','10000','10000'], S:['01111','10000','10000','01110','00001','00001','11110'],
+  L:['10000','10000','10000','10000','10000','10000','11111']};
+function wordCells(lines){
+  const cells = []; let w = 0;
+  lines.forEach((ln, r) => { [...ln].forEach((ch, i) => { FONT[ch].forEach((row, y) => [...row].forEach((b, x) => { if (b === '1') cells.push([i * 6 + x, r * 9 + y]); })); w = Math.max(w, ln.length * 6 - 1); }); });
+  return {cells, w, h: lines.length * 9 - 2};
 }
 
-/* ---------- trace band ---------- */
-function drawBand(){
-  const svg = document.getElementById("band"); svg.textContent = "";
-  const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const n = Math.max(5, Math.min(11, Math.round(W / 120))), step = 9;
-  for (let i = 0; i < n; i++) {
-    const y0 = 14 + i * step, drop = 28 + (i % 3) * 10, bend = W * (0.18 + 0.055 * i), run = W * (0.52 + 0.035 * ((i * 7) % 9));
-    const y1 = Math.min(H - 10, y0 + drop), d = `M0 ${y0} H${bend} L${bend + (y1 - y0)} ${y1} H${run}`, gold = i % 3 === 1;
-    const t = mk("path", { d, class: "trace" + (gold ? " gold" : "") }); svg.appendChild(t);
-    svg.appendChild(mk("circle", { cx: run + 5, cy: y1, r: 4.5, class: "via" }));
-  }
-  for (let k = 0; k < Math.floor(W * 0.18 / 16); k++) svg.appendChild(mk("rect", { x: W * 0.8 + k * 16, y: H - 34, width: 9, height: 26, rx: 1, class: "pad" }));
-}
+/* ---------- scenes: each is mount(el) + update(t), t = seconds into the scene ---------- */
+const SCENES = [];
 
-/* ---------- die windows: each field drawn in its own language ---------- */
-function rng(seed){ let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+// 0 · boot
+SCENES.push({label:'Intro', dur:4.2, mount(el){
+  el.className = 'scene boot';
+  el.innerHTML = `<div class="log" id="log"></div><canvas id="wm" width="10" height="10" role="img" aria-label="Raazi Faisal"></canvas><div class="bar" id="bar">${'<b></b>'.repeat(14)}</div><p class="intro" id="intro"></p>`;
+  const W = wordCells(['RAAZI', 'FAISAL']), r = rng(7);
+  this.cells = W.cells.map(c => ({c, at: .1 + r() * .9}));
+  this.noise = Array.from({length: 90}, () => [Math.floor(r() * (W.w + 6)) - 3, Math.floor(r() * (W.h + 4)) - 2, r() * .9]);
+  this.W = W; this.barAt = []; let t0 = .9; for (let i = 0; i < 14; i++){ t0 += .02 + r() * .08; this.barAt.push(t0); }
+  this.log = ['github.com/raazifaisal', 'reading 5 projects', 'retrieval · earth observation', 'evaluation · time series', 'physiological computing'];
+}, update(t, el){
+  const cv = el.querySelector('#wm'), W = this.W, cs = 12, gap = 2;
+  const cw = (W.w + 6) * cs, ch = (W.h + 4) * cs;
+  if (cv.width !== cw){ cv.width = cw; cv.height = ch; cv.style.aspectRatio = cw + '/' + ch; }
+  const x = cv.getContext('2d'); x.clearRect(0, 0, cw, ch);
+  x.fillStyle = C.fg;
+  for (const k of this.cells) if (t >= k.at) x.fillRect((k.c[0] + 3) * cs, (k.c[1] + 2) * cs, cs - gap, cs - gap);
+  for (const n of this.noise) if (t < 1.05 && t > n[2] && hash(n[0] * 13 + n[1], Math.floor(t * 14)) > .55){ x.fillRect((n[0] + 3) * cs, (n[1] + 2) * cs, cs - gap, cs - gap); }
+  el.querySelector('#log').innerHTML = this.log.filter((_, i) => t > .15 + i * .15).map(s => esc(s)).join('<br>');
+  const bars = el.querySelectorAll('#bar b'); bars.forEach((b, i) => b.classList.toggle('f', t >= this.barAt[i]));
+  el.querySelector('#bar').style.visibility = t < 2.1 ? 'visible' : 'hidden';
+  decode(el.querySelector('#intro'), INTRO, prog(t, 1.9, 3.0), 3);
+}});
+
+// 1 · index
+SCENES.push({label:'Work', dur:5.2, mount(el){
+  el.className = 'scene idx';
+  el.innerHTML = `<h2 class="px" id="h"></h2><div class="rows">${WORK.map((w, i) => `<button class="row" data-go="${i + 2}"><span class="n">0${i + 1}</span><span>${esc(w.title)}</span><span class="f">${esc(w.proof)}</span>${ARROW}</button>`).join('')}</div>`;
+  el.querySelectorAll('.row').forEach(b => b.addEventListener('click', () => player.jump(+b.dataset.go)));
+}, update(t, el){
+  decode(el.querySelector('#h'), 'Selected work', prog(t, .1, .7), 9);
+  const rows = el.querySelectorAll('.row');
+  const hl = t < 1.6 ? -1 : t < 4.1 ? Math.min(4, Math.floor((t - 1.6) / .45)) : 0;
+  rows.forEach((r, i) => {
+    const p = steps(prog(t, .3 + i * .1, .55 + i * .1), 3);
+    r.style.transform = `translateX(${(1 - p) * -48}px)`; r.style.opacity = p > 0 ? 1 : 0;
+    r.classList.toggle('hl', i === hl);
+  });
+}});
+
+// 2..6 · one record per project
 const VIZ = {
-  er(g, w, h, t, st){
-    if (!st.init) {
-      st.L = ["Sri Lakshmi Traders","Hosur Forgings Pvt Ltd","Kaveri Agro Exports","Blue Lotus Pharma","Nandi Textiles","Coromandel Logistics","Vel Tech Castings"];
-      const R = ["SRI LAKSHMI TRDRS","HOSUR FORGINGS PRIVATE LTD","Kaveri Agro Exp.","Bluelotus Pharmaceuticals","Nandhi Textile Mills","Coromandel Logistic Svcs","Veltech Casting Works"];
-      const order = [3,0,5,1,6,2,4]; st.R = order.map(i => R[i]); st.match = st.L.map((_, i) => order.indexOf(i)); st.init = true;
+  er(x, w, h, t){
+    const P = 26, r = rng(11), rowsN = 7, rx = P, rw = w * .28, rh = 14, top = h * .2, gapY = (h * .62) / rowsN;
+    label(x, 'records', rx, top - 14);
+    for (let i = 0; i < rowsN; i++){
+      if (t < .5 + i * .1) continue;
+      const y = top + i * gapY; let cx = rx;
+      for (let j = 0; j < 3; j++){ const bw = (rw - 16) * (.2 + r() * .25); x.fillStyle = (i === 1 && t > 1.4) ? C.fg : C.line2; x.fillRect(cx, y, bw, rh); cx += bw + 6; }
+      if (i === 1 && t > 1.4){ x.strokeStyle = C.acc; x.lineWidth = 1; x.strokeRect(rx - 5.5, y - 5.5, rw + 4, rh + 11); }
     }
-    const n = 7, pad = h * .1, rowH = (h - pad * 2) / n, fs = Math.max(9.5, Math.min(13, w / 46));
-    g.font = `500 ${fs}px ${MONO}`; g.textBaseline = "middle";
-    const lx = w * .05, rx = w * .95, lE = w * .42, rE = w * .58, k = ((t % 9.5) / 9.5) * (n + 1.2);
-    for (let i = 0; i < n; i++) {
-      const ly = pad + rowH * (i + .5), j = st.match[i], ry = pad + rowH * (j + .5), prog = clamp(k - i), done = prog >= 1;
-      const dj = (j + 2) % n, dy = pad + rowH * (dj + .5), dp = clamp((k - i + .6) * 1.4);
-      if (dp > 0 && dp < 1.4) { g.strokeStyle = C.muted; g.globalAlpha = (1 - clamp(dp - .4)) * .45; g.setLineDash([3, 4]); g.lineWidth = 1;
-        g.beginPath(); g.moveTo(lE, ly); g.bezierCurveTo(w * .5, ly, w * .5, dy, rE, dy); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }
-      if (prog > 0) { g.strokeStyle = done ? C.gold : C.ink; g.lineWidth = done ? 1.8 : 1.1; g.beginPath();
-        for (let s = 0; s <= 24 * prog; s++) { const u = s / 24, e = u * u * (3 - 2 * u), x = lE + (rE - lE) * u, y = ly + (ry - ly) * e; s ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }
-      const maxC = Math.max(8, Math.floor((lE - lx - 8) / (fs * .62))), cut = s => s.length > maxC ? s.slice(0, maxC - 1) + "…" : s;
-      g.fillStyle = done ? C.ink : C.muted; g.textAlign = "left"; g.fillText(cut(st.L[i]), lx, ly);
-      g.fillStyle = clamp(k - st.match.indexOf(i)) >= 1 ? C.ink : C.muted; g.textAlign = "right"; g.fillText(cut(st.R[i]), rx, pad + rowH * (i + .5));
-      g.fillStyle = done ? C.gold : C.dim; g.beginPath(); g.arc(lE, ly, 2.6, 0, 7); g.fill(); g.beginPath(); g.arc(rE, ry, 2.6, 0, 7); g.fill();
-    }
-  },
-  mem(g, w, h, t){
-    const rows = [["ceo(Malnad Coffee)","A. Rao","M. Iyer","edit"],["hq(Malnad Coffee)","Pune","","delete"],["price(SKU-42)","₹1,290","₹1,2#0","corrupt"],["status(#88)","packed","shipped","edit"],["founded","2011","",""]];
-    const fs = Math.max(9.5, Math.min(13, w / 34)), pad = w * .07, rh = (h * .66) / rows.length, top = h * .08;
-    g.font = `500 ${fs}px ${MONO}`; g.textBaseline = "middle";
-    const idx = Math.floor(t / 2.6) % rows.length, ph = (t % 2.6) / 2.6;
-    rows.forEach((r, i) => {
-      const y = top + rh * (i + .5), st = i === idx ? ph : (i < idx ? 1 : 0);
-      if (i === idx) { g.fillStyle = "rgba(214,168,78,.10)"; g.fillRect(pad - 8, y - rh / 2 + 2, w - pad * 2 + 16, rh - 4); }
-      g.textAlign = "left"; g.fillStyle = C.muted; g.fillText(r[0], pad, y);
-      const vx = w * .56; g.fillStyle = C.ink;
-      if (r[3] === "edit" && st > .45) { g.fillStyle = C.dim; g.fillText(r[1], vx, y); const tw = g.measureText(r[1]).width; g.fillRect(vx, y, tw, 1.3); g.fillStyle = C.gold; g.fillText(r[2], vx + tw + 8, y); }
-      else if (r[3] === "delete" && st > .45) { g.fillStyle = C.dim; g.fillText("⌀ deleted", vx, y); }
-      else if (r[3] === "corrupt" && st > .35) { const gl = st < .65 && Math.floor(t * 20) % 2; g.fillStyle = C.led; g.fillText(gl ? r[2] : (st > .65 ? "rejected" : r[1]), vx, y); }
-      else g.fillText(r[1], vx, y);
+    const stages = [['retrieve', 16], ['prune', 7], ['rank', 3], ['verify', 1]], cols = [], s = 10;
+    stages.forEach(([name, n], k) => {
+      const cxp = w * (.44 + k * .16), at = 1.9 + k * .95, shown = Math.floor(steps(prog(t, at, at + .5), n) * n);
+      label(x, name, cxp, h - P, t > at ? C.fg2 : C.dim, 12, 'center');
+      const pts = []; for (let i = 0; i < n; i++){ const y = h * .5 + (i - (n - 1) / 2) * (s + 6); pts.push([cxp, y]); }
+      cols.push({pts, shown, at});
+      for (let i = 0; i < shown; i++){
+        const last = k === 3; x.fillStyle = last && t > at + .6 ? C.acc : C.fg; x.fillRect(pts[i][0] - s / 2, pts[i][1] - s / 2, s, s);
+      }
     });
-    const r = rows[idx], ans = r[3] === "edit" ? r[2] : r[3] === "delete" ? "not in record" : r[3] === "corrupt" ? "refused" : r[1];
-    g.textAlign = "left"; g.fillStyle = C.ink; const q = "› " + r[0] + "?"; g.fillText(q, pad, h * .86);
-    if (ph > .55) { g.fillStyle = C.gold; g.fillText(" = " + ans, pad + g.measureText(q).width, h * .86); }
-  },
-  sar(g, w, h, t, st){
-    if (!st.init) {
-      const W = 176, H = 110, mkc = after => { const c = document.createElement("canvas"); c.width = W; c.height = H; const x2 = c.getContext("2d"), im = x2.createImageData(W, H), r = rng(after ? 7 : 3);
-        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-          let b = .3 + .08 * Math.sin(x * .05) * Math.cos(y * .07);
-          if (Math.abs(y - (34 + x * .16)) < 4.5) b = .05;
-          const site = x > 96 && x < 142 && y > 52 && y < 86;
-          if (site && ((x + y) % 9 < 5)) b = after ? .12 : .85;
-          if (!site && x % 23 < 3 && y % 17 < 10) b = .66;
-          let v = clamp(b * (-Math.log(1 - r() * .999) - Math.log(1 - r() * .999)) / 2 * .95); if (after && site) v *= .55;
-          const i = (y * W + x) * 4, gv = 22 + v * 150; im.data[i] = gv + 4; im.data[i + 1] = gv + 2; im.data[i + 2] = gv; im.data[i + 3] = 255; }
-        x2.putImageData(im, 0, 0); return c; };
-      st.b = mkc(false); st.a = mkc(true); st.init = true;
+    x.lineWidth = 1;
+    const q = [rx + rw, top + 1 * gapY + rh / 2];
+    cols.forEach((c, k) => {
+      const from = k === 0 ? [q] : cols[k - 1].pts.slice(0, cols[k - 1].shown);
+      for (let i = 0; i < c.shown; i++){ const f = from[i % Math.max(1, from.length)]; if (!f) continue;
+        x.strokeStyle = 'rgba(236,235,229,.16)'; x.beginPath(); x.moveTo(f[0] + (k ? 5 : 0), f[1]); x.lineTo(c.pts[i][0] - 5, c.pts[i][1]); x.stroke(); }
+    });
+    if (t > 5.4){
+      const v = cols[3].pts[0], y = top + 4 * gapY + rh / 2, p = steps(prog(t, 5.4, 6.1), 6);
+      x.strokeStyle = C.acc; x.lineWidth = 1.5; x.beginPath(); x.moveTo(v[0], v[1] + 5); x.lineTo(v[0], v[1] + 5 + (y - v[1] - 5) * p);
+      if (p >= 1){ x.lineTo(rx + rw + 8, y); } x.stroke();
+      if (p >= 1){ x.strokeRect(rx - 5.5, y - rh / 2 - 5.5, rw + 4, rh + 11); label(x, 'same company', v[0] - 10, (v[1] + y) / 2 + 4, C.acct, 12, 'right'); }
     }
-    g.imageSmoothingEnabled = false;
-    const sy = ((t * .12) % 1.25) * h;
-    g.drawImage(st.b, 0, 0, w, h); g.save(); g.beginPath(); g.rect(0, 0, w, Math.min(sy, h)); g.clip(); g.drawImage(st.a, 0, 0, w, h); g.restore();
-    g.fillStyle = C.gold; g.fillRect(0, sy - 1, w, 2);
-    const sx = w * 96 / 176, syy = h * 52 / 110, sw = w * 46 / 176, sh = h * 34 / 110, done = sy > syy + sh;
-    g.strokeStyle = done ? C.gold : "rgba(236,231,218,.7)"; g.lineWidth = 1.4; g.setLineDash([5, 4]); g.strokeRect(sx, syy, sw, sh); g.setLineDash([]);
-    const label = done ? "backscatter drop · likely damage" : "site footprint";
-    g.font = `500 ${Math.max(9.5, w / 52)}px ${MONO}`; g.textBaseline = "middle"; g.textAlign = "left";
-    const tw = g.measureText(label).width, lh = Math.max(18, w / 30), lx = Math.min(sx, w - tw - 20), ly = syy - lh - 6;
-    g.fillStyle = done ? C.gold : "rgba(8,10,9,.85)"; g.fillRect(lx, ly, tw + 14, lh);
-    g.fillStyle = done ? "#1a1305" : C.ink; g.fillText(label, lx + 7, ly + lh / 2 + 1);
   },
-  glu(g, w, h, t){
-    const L = w * .13, R = w * .95, T = h * .1, B = h * .8, lo = 40, hi = 260, Y = v => B - (v - lo) / (hi - lo) * (B - T);
-    const f = x => 118 + 38 * Math.sin(x * .9) + 52 * Math.exp(-Math.pow((x % 6.3) - 2.1, 2) * 2.2) + 9 * Math.sin(x * 3.1);
-    g.fillStyle = "rgba(236,231,218,.05)"; g.fillRect(L, Y(180), R - L, Y(70) - Y(180));
-    g.font = `500 ${Math.max(9, w / 40)}px ${MONO}`; g.textAlign = "right"; g.textBaseline = "middle";
-    [70, 180].forEach(v => { g.fillStyle = C.rule; g.fillRect(L, Y(v), R - L, 1); g.fillStyle = C.muted; g.fillText(v, L - 6, Y(v)); });
-    const now = L + (R - L) * .64, off = t * .35, X = x => (x - L) / (R - L) * 8 + off;
-    g.strokeStyle = C.ink; g.lineWidth = 1.6; g.beginPath(); for (let x = L; x <= now; x += 2) { const v = f(X(x)); x === L ? g.moveTo(x, Y(v)) : g.lineTo(x, Y(v)); } g.stroke();
-    const v0 = f(X(now)), m = x => v0 + (f(X(x)) - v0) * .7;
-    g.beginPath(); for (let x = now; x <= R; x += 2) { const u = (x - now) / (R - now); g.lineTo(x, Y(m(x) + 6 + u * 46)); }
-    for (let x = R; x >= now; x -= 2) { const u = (x - now) / (R - now); g.lineTo(x, Y(m(x) - 6 - u * 40)); } g.closePath(); g.fillStyle = "rgba(214,168,78,.22)"; g.fill();
-    g.setLineDash([4, 4]); g.strokeStyle = C.gold; g.lineWidth = 1.4; g.beginPath(); for (let x = now; x <= R; x += 2) x === now ? g.moveTo(x, Y(m(x))) : g.lineTo(x, Y(m(x))); g.stroke(); g.setLineDash([]);
-    g.fillStyle = C.muted; g.fillRect(now, T, 1, B - T); g.textAlign = "left"; g.textBaseline = "top"; g.fillText("now", now + 5, T); g.fillStyle = C.gold; g.fillText("P10–P90", now + 5, T + 14);
-    g.fillStyle = C.muted; g.textBaseline = "alphabetic"; g.fillText("mg/dL", L, h * .93);
+  sar(x, w, h, t, st){
+    const P = 22, cols = 44, cs = Math.floor((w - 2 * P) / cols), rows = Math.floor((h - 2 * P - 44) / cs), ox = P, oy = P;
+    if (!st.f || st.f.cols !== cols || st.f.rows !== rows){
+      const r = rng(5), a = [], b = [];
+      const sites = [[6, 4, 7, 5, true], [20, 9, 9, 6, false], [33, 3, 6, 7, true]].filter(s => s[1] + s[3] < rows);
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++){
+        let base = .16 + .1 * Math.sin(i * .21 + j * .13);
+        const sp = -Math.log(1 - r() * .98) * .55;                    // multiplicative speckle
+        let inSite = sites.find(s => i >= s[0] && i < s[0] + s[2] && j >= s[1] && j < s[1] + s[3]);
+        const v0 = inSite ? .62 + .3 * r() : base * sp * 1.6;
+        const v1 = inSite && inSite[4] ? .14 * sp + .06 : v0;
+        a.push(clamp(v0)); b.push(clamp(v1));
+      }
+      st.f = {cols, rows, a, b, sites, ord: Array.from({length: cols * rows}, (_, i) => hash(i, 3))};
+    }
+    const f = st.f, sweep = prog(t, 2.6, 5.0) * cols;
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++){
+      const k = j * cols + i; if (f.ord[k] > prog(t, .3, 1.9)) continue;
+      const v = i < sweep ? f.b[k] : f.a[k], g = Math.round(40 + v * 200);
+      x.fillStyle = `rgb(${g},${g},${g - 6})`; x.fillRect(ox + i * cs, oy + j * cs, cs - 1, cs - 1);
+    }
+    if (t > 2.6 && t < 5.05){ x.fillStyle = C.acc; x.fillRect(ox + Math.min(sweep, cols) * cs - 1, oy - 6, 2, rows * cs + 12); }
+    f.sites.forEach(s => { if (s[4] && sweep > s[0] + s[2]){ x.strokeStyle = C.acc; x.lineWidth = 1.5; x.strokeRect(ox + s[0] * cs - 3.5, oy + s[1] * cs - 3.5, s[2] * cs + 6, s[3] * cs + 6); label(x, w > 620 ? 'backscatter drop' : 'drop', ox + s[0] * cs - 3, oy + (s[1] + s[3]) * cs + 16, C.acct); } });
+    label(x, t < 2.6 ? 'before' : sweep < cols ? 'before | after' : 'after', ox, h - P - (w > 620 ? 26 : 40));
+    if (st.hex && t > 5.3){
+      const p = prog(t, 5.3, 6.8), n = Math.floor(p * 64);
+      let s = st.hex.slice(0, n); for (let i = n; i < Math.min(64, n + 6); i++) s += GL[Math.floor(hash(i, FRAME) * GL.length)];
+      if (w > 620){ label(x, 'report → RFC 8785 JSON → sha-256', ox, h - P - 8); label(x, s, w - P, h - P - 8, C.fg, 12, 'right'); }
+      else { label(x, 'report sha-256', ox, h - P - 22); label(x, s.slice(0, 32) + (n > 32 ? '…' : ''), ox, h - P - 6, C.fg, 12); }
+    }
   },
-  ppg(g, w, h, t){
-    const bpm = 68 + 14 * Math.sin(t * .18) + 4 * Math.sin(t * .7), per = 60 / bpm;
-    const wave = u => { u = ((u % 1) + 1) % 1; return Math.exp(-Math.pow((u - .18) / .07, 2)) + .38 * Math.exp(-Math.pow((u - .42) / .09, 2)) - .08 * Math.exp(-Math.pow((u - .33) / .03, 2)); };
-    const mid = h * .5, amp = h * .26, span = 4;
-    g.strokeStyle = C.rule; g.lineWidth = 1; for (let i = 1; i < 5; i++) { g.beginPath(); g.moveTo(0, h * i / 5); g.lineTo(w, h * i / 5); g.stroke(); }
-    g.strokeStyle = C.gold; g.lineWidth = 2; g.beginPath();
-    for (let x = 0; x <= w; x += 2) { const y = mid - wave((t - span + x / w * span) / per) * amp; x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
-    g.fillStyle = C.led; g.beginPath(); g.arc(w - 3, mid - wave(t / per) * amp, 3.5, 0, 7); g.fill();
-    const hrv = Math.round(46 - (bpm - 68) * 1.1), calm = bpm <= 78;
-    g.font = `600 ${Math.max(14, w / 16)}px ${MONO}`; g.fillStyle = C.ink; g.textAlign = "left"; g.textBaseline = "top"; g.fillText(Math.round(bpm) + " bpm", w * .05, h * .07);
-    g.font = `500 ${Math.max(9, w / 40)}px ${MONO}`; g.fillStyle = C.muted; g.fillText("HRV " + hrv + " ms", w * .05, h * .07 + Math.max(18, w / 13));
-    g.textAlign = "right"; g.textBaseline = "alphabetic"; g.fillStyle = calm ? C.muted : C.led; g.fillText(calm ? "explain: in depth" : "explain: short, steady", w * .95, h * .93);
-  }
+  ver(x, w, h, t){
+    const P = 26, cols = 14, rows = 6, cs = Math.min(Math.floor((w - 2 * P) / cols), Math.floor(h * .42 / rows)), ox = (w - cols * cs) / 2, oy = P + 14, r = rng(21);
+    label(x, 'items · reference program · sandboxed checker', ox, oy - 10);
+    const N = cols * rows, scan = Math.floor(prog(t, .8, 4.4) * N);
+    for (let i = 0; i < N; i++){
+      const cx = ox + (i % cols) * cs, cy = oy + Math.floor(i / cols) * cs, pass = r() > .22;
+      x.strokeStyle = C.line2; x.lineWidth = 1; x.strokeRect(cx + 2.5, cy + 2.5, cs - 5, cs - 5);
+      if (i < scan){
+        if (pass){ x.fillStyle = C.fg; x.fillRect(cx + 5, cy + 5, cs - 10, cs - 10); }
+        else { x.strokeStyle = C.acc; x.beginPath(); x.moveTo(cx + 5, cy + 5); x.lineTo(cx + cs - 5, cy + cs - 5); x.moveTo(cx + cs - 5, cy + 5); x.lineTo(cx + 5, cy + cs - 5); x.stroke(); }
+      }
+      if (i === scan && scan < N){ x.strokeStyle = C.acc; x.lineWidth = 2; x.strokeRect(cx + 1, cy + 1, cs - 2, cs - 2); }
+    }
+    const by = oy + rows * cs + 40, bx = P + Math.min(150, w * .3), bw = w - P - bx - 74, rowH = 26;
+    const bars = [['edits followed', null], ['recipe A', [0, 1]], ['recipe B', [0, .03]], ['answer accuracy', null], ['record alone', [.67, .78]], ['given the rules', [0, .98]]];
+    let y = by;
+    bars.forEach(([name, v], i) => {
+      const at = 4.7 + i * .22; if (t < at) { y += v ? rowH : 22; return; }
+      if (!v){ label(x, name, P, y + 4, C.fg2); y += 22; return; }
+      const p = steps(prog(t, at, at + .6), 8);
+      label(x, name, P + 12, y + 12);
+      x.fillStyle = C.line; x.fillRect(bx, y + 3, bw, 12);
+      x.fillStyle = name === 'record alone' ? C.fg2 : C.acc;
+      x.fillRect(bx + bw * v[0] * (v[0] ? 1 : 0), y + 3, Math.max(2, bw * (v[1] - v[0]) * p), 12);
+      const txt = name === 'record alone' ? '0.67–0.78' : name === 'given the rules' ? '0.98' : Math.round(v[1] * 100) + '%';
+      if (p >= 1) label(x, txt, bx + bw * v[1] + 8, y + 13, C.fg, 12);
+      y += rowH;
+    });
+  },
+  tft(x, w, h, t){
+    const P = 34, L = P + 30, R = w - P, T = P, B = h - P - 18, now = L + (R - L) * .62;
+    const ymap = v => B - (v - 40) / (260 - 40) * (B - T);
+    x.lineWidth = 1;
+    [[70, 'low 70'], [180, 'high 180']].forEach(([v, s]) => { x.strokeStyle = C.line2; x.setLineDash([3, 4]); x.beginPath(); x.moveTo(L, ymap(v)); x.lineTo(R, ymap(v)); x.stroke(); x.setLineDash([]); label(x, s, L - 8, ymap(v) + 4, C.dim, 12, 'right'); });
+    label(x, 'mg/dL', L - 8, T + 4, C.dim, 12, 'right');
+    const g = u => 128 + 38 * Math.sin(u * 7.1) + 22 * Math.sin(u * 17.3 + 1) + 9 * Math.sin(u * 41 + 2);
+    const hp = prog(t, .5, 3.0), N = 90;
+    x.strokeStyle = C.fg; x.lineWidth = 1.6; x.beginPath();
+    for (let i = 0; i <= Math.floor(N * hp); i++){ const u = i / N, X = L + (now - L) * u, Y = ymap(g(u * .62)); i ? x.lineTo(X, Y) : x.moveTo(X, Y); }
+    x.stroke();
+    label(x, 'history', L, B + 18);
+    if (t > 3.0){
+      x.strokeStyle = C.acc; x.setLineDash([2, 3]); x.beginPath(); x.moveTo(now, T); x.lineTo(now, B); x.stroke(); x.setLineDash([]);
+      label(x, 'now', now, B + 18, C.acct, 12, 'center'); label(x, w > 620 ? 'forecast · quantile range' : 'forecast', R, B + 18, C.dim, 12, 'right');
+      const fp = steps(prog(t, 3.3, 5.6), 24), M = 40, med = u => g(.62 + u * .38) * .9 + 14;
+      [[1, .14], [.55, .26]].forEach(([wd, al]) => {
+        x.fillStyle = `rgba(255,107,26,${al})`; x.beginPath();
+        const k = Math.floor(M * fp);
+        for (let i = 0; i <= k; i++){ const u = i / M, X = now + (R - now) * u; x.lineTo(X, ymap(med(u) + wd * (8 + 70 * u))); }
+        for (let i = k; i >= 0; i--){ const u = i / M, X = now + (R - now) * u; x.lineTo(X, ymap(med(u) - wd * (8 + 70 * u))); }
+        x.closePath(); x.fill();
+      });
+      x.strokeStyle = C.acc; x.lineWidth = 1.6; x.beginPath();
+      for (let i = 0; i <= Math.floor(M * fp); i++){ const u = i / M, X = now + (R - now) * u, Y = ymap(med(u)); i ? x.lineTo(X, Y) : x.moveTo(X, Y); }
+      x.stroke();
+    }
+  },
+  hrv(x, w, h, t){
+    const P = 26, top = P + 12, mid = top + h * .2, span = 6;                     // 6 s of signal across the panel
+    label(x, 'heart rate · watch → phone', P, top - 4);
+    x.strokeStyle = C.fg; x.lineWidth = 1.4; x.beginPath();
+    const ecg = s => { const ph = (s * 1.15) % 1; return ph < .04 ? -Math.sin(ph / .04 * Math.PI) * 1 : ph < .07 ? Math.sin((ph - .04) / .03 * Math.PI) * .35 : ph > .3 && ph < .42 ? -Math.sin((ph - .3) / .12 * Math.PI) * .12 : 0; };
+    const end = Math.min(t, 8), from = Math.max(0, end - span), drawn = prog(t, .4, 1.0);
+    for (let i = 0; i <= 300 * drawn; i++){ const s = from + (i / 300) * (end - from) * 1, X = P + (w - 2 * P) * ((s - from) / span), Y = mid + ecg(s) * h * .11; i ? x.lineTo(X, Y) : x.moveTo(X, Y); }
+    x.stroke();
+    for (let k = Math.ceil(from / 2) * 2; k <= end; k += 2){ const X = P + (w - 2 * P) * ((k - from) / span); if (X > w - P - 96) continue; x.fillStyle = C.acc; x.fillRect(X - 3, mid + h * .14, 6, 6); label(x, 'HRV sample', X + 6, mid + h * .14 + 7, C.acct, 12); }
+    const sy = mid + h * .27, stress = clamp(t < 2.2 ? .25 : t < 4.6 ? .25 + (t - 2.2) * .26 : .87 - Math.max(0, t - 6.4) * .3), sw = w - 2 * P - 140;
+    label(x, 'stress score', P, sy + 10);
+    const segs = 20, on = Math.round(stress * segs);
+    for (let i = 0; i < segs; i++){ x.fillStyle = i < on ? (i >= segs * .6 ? C.acc : C.fg) : C.line; x.fillRect(P + 140 + i * (sw / segs), sy, sw / segs - 3, 12); }
+    const calm = stress < .6, cy = sy + 40;
+    x.strokeStyle = calm ? C.line2 : C.acc; x.lineWidth = 1; x.strokeRect(P + .5, cy + .5, w - 2 * P - 1, h - cy - P - 1);
+    label(x, calm ? 'answer · reader is calm' : 'answer · reader is stressed', P + 14, cy + 22, calm ? C.dim : C.acct);
+    const msg = calm ? 'Backpropagation applies the chain rule layer by layer, so every weight gets its exact share of the loss gradient, and the optimiser updates them all in one pass.'
+                     : 'One step at a time. Measure how wrong the guess was. Then nudge each weight a little in the direction that makes it less wrong. Repeat.';
+    x.save(); x.beginPath(); x.rect(P + 1, cy + 1, w - 2 * P - 2, h - cy - P - 2); x.clip();
+    const fs = w > 620 ? 13 : 11, lh = w > 620 ? 20 : 15; x.font = `${fs}px ${MONO}`; x.fillStyle = C.fg2; x.textAlign = 'left';
+    const words = msg.split(' '), maxW = w - 2 * P - 28; let line = '', ly = cy + 30 + lh;
+    for (const wd of words){ const tr = line ? line + ' ' + wd : wd; if (x.measureText(tr).width > maxW){ x.fillText(line, P + 14, ly); line = wd; ly += lh; } else line = tr; }
+    if (line) x.fillText(line, P + 14, ly);
+    x.restore();
+  },
 };
-function animate(cv, draw, opts = {}){
-  const g = cv.getContext("2d"), st = {}, still = opts.still || 5200, host = opts.hover || null;
-  let w = 0, h = 0, raf = 0, t0 = 0, mode = "", last = still;
-  const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); w = r.width; h = r.height; if (!w) return; cv.width = Math.round(w * d); cv.height = Math.round(h * d); g.setTransform(d, 0, 0, d, 0, 0); };
-  const paint = ms => { last = ms; if (!w) return; g.clearRect(0, 0, w, h); draw(g, w, h, ms / 1000, st); };
-  const tick = now => { const ms = now - t0; if (mode === "once" && ms >= still) { paint(still); mode = ""; return; } paint(ms); raf = requestAnimationFrame(tick); };
-  const run = (m, from) => { if (reduce) return; cancelAnimationFrame(raf); mode = m; t0 = performance.now() - from; raf = requestAnimationFrame(tick); };
-  const stop = () => { cancelAnimationFrame(raf); mode = ""; };
-  size(); paint(still);
-  new ResizeObserver(() => { size(); paint(last); }).observe(cv);
-  const io = new IntersectionObserver(([e]) => {
-    if (opts.loop) { e.isIntersecting ? run("loop", performance.now()) : stop(); return; }   // shared wall clock keeps profile and board in sync
-    if (e.isIntersecting) { run("once", 0); io.disconnect(); }
-  }, { threshold: .35 });
-  io.observe(cv);
-  if (host) {
-    host.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") run("hover", last); });
-    host.addEventListener("pointerleave", () => { if (mode === "hover") stop(); });
+WORK.forEach((wk, wi) => SCENES.push({label: wk.short, dur: 8.6, mount(el){
+  el.className = 'scene rec';
+  el.innerHTML = `<div><span class="chip">${esc(wk.field)}</span><h2 class="px" id="t"></h2><p class="sub">${esc(wk.title)}</p><p class="desc" id="d"></p><dl class="facts">${wk.facts.map((f, i) => `<div><dt>${f[0]}</dt><dd id="f${i}"></dd></div>`).join('')}</dl>${wk.repo ? `<a class="repo" id="repo" href="${wk.repo}" target="_blank" rel="noopener">Code on GitHub <span aria-hidden="true">↗</span></a>` : ''}</div><div class="viz"><canvas id="v" role="img" aria-label="${esc(wk.title)}: animated diagram"></canvas></div>`;
+  this.st = {};
+  if (wk.key === 'sar' && crypto.subtle){                                  // a real hash of a real canonical report shape
+    const canon = JSON.stringify({method:'deterministic', sensors:['NISAR','Sentinel-1','VIIRS'], site:'industrial'});
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(canon)).then(b => { this.st.hex = [...new Uint8Array(b)].map(v => v.toString(16).padStart(2, '0')).join(''); player.dirty = true; });
   }
+}, update(t, el){
+  decode(el.querySelector('#t'), wk.short, prog(t, .1, .7), 40 + wi);
+  reveal(el.querySelector('#d'), wk.hook, steps(prog(t, .6, 1.4), 10));
+  wk.facts.forEach((f, i) => decode(el.querySelector('#f' + i), f[1], prog(t, 1.2 + i * .25, 1.9 + i * .25), 70 + i));
+  const rp = el.querySelector('#repo'); if (rp) rp.style.visibility = t > 2.0 ? 'visible' : 'hidden';
+  const vt = Math.floor(Math.max(0, t - 1.0) * 12) / 12;      // diagrams run 'on twos' at 12 fps, like the films, and start once the text has landed
+  const [x, w, h] = canvas2d(el.querySelector('#v')); VIZ[wk.key](x, w, h, vt, this.st);
+}}));
+
+// 7 · end
+SCENES.push({label:'Contact', dur:5.0, mount(el){
+  el.className = 'scene end';
+  const unit = 'RAAZI FAISAL ■ BANGALORE ■ RAAZI.FAISAL@GMAIL.COM ■ ';
+  el.innerHTML = `<div class="ticker px" aria-hidden="true"><span id="tk">${esc(unit.repeat(8))}</span></div><div class="card"><p id="c1"></p><div class="links"><a class="primary" href="mailto:raazi.faisal@gmail.com">raazi.faisal@gmail.com</a><a href="RaaziFaisal_Resume.pdf" download>Resume <span aria-hidden="true">PDF ↓</span></a><a href="https://www.linkedin.com/in/raazifaisal" target="_blank" rel="me noopener">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/raazifaisal" target="_blank" rel="me noopener">GitHub <span aria-hidden="true">↗</span></a></div></div>`;
+}, update(t, el){
+  el.querySelector('#tk').style.transform = `translateX(${-steps(t / 5, 120) * 900}px)`;
+  el.querySelector('.ticker').style.clipPath = `inset(0 ${(1 - steps(prog(t, 0, .5), 6)) * 100}% 0 0)`;
+  decode(el.querySelector('#c1'), 'Email is the fastest way to reach me. The resume has the full picture.', prog(t, .7, 2.0), 99);
+  el.querySelector('.links').style.visibility = t > 1.9 ? 'visible' : 'hidden';
+}});
+
+/* ---------- player ---------- */
+const starts = []; let total = 0; SCENES.forEach(s => { starts.push(total); total += s.dur; });
+const $ = id => document.getElementById(id);
+const screen = $('screen'), fx = $('fx'), chBox = $('chapters'), pp = $('pp'), tc = $('tc'), where = $('where'), brand = $('brand');
+chBox.innerHTML = SCENES.map((s, i) => `<button class="ch" style="--d:${s.dur}" data-i="${i}" aria-label="Chapter ${i + 1}: ${esc(s.label)}"><i></i>${esc(s.label)}</button>`).join('');
+const chBtns = [...chBox.children];
+chBtns.forEach(b => b.addEventListener('click', () => player.jump(+b.dataset.i)));
+const ICON = {pause:'<svg viewBox="0 0 14 14"><path d="M2 1h3v12H2zM9 1h3v12H9z"/></svg>', play:'<svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z"/></svg>', replay:'<svg viewBox="0 0 14 14"><path d="M7 1a6 6 0 1 1-6 6h2a4 4 0 1 0 4-4v2L3 2l4-3z"/></svg>'};
+
+const player = {
+  T: 0, playing: !reduced, cur: -1, el: null, dirty: true,
+  sceneAt(T){ let i = SCENES.length - 1; while (i > 0 && T < starts[i]) i--; return i; },
+  jump(i){ this.T = reduced ? starts[i] + SCENES[i].dur - .001 : starts[i] + .001; this.dirty = true; if (!reduced && this.T < total) this.playing = true; this.ui(); },
+  toggle(){ if (this.T >= total - .001){ this.T = 0; this.playing = true; } else this.playing = !this.playing; this.dirty = true; this.ui(); },
+  ui(){
+    const end = this.T >= total - .001;
+    pp.innerHTML = end ? ICON.replay : this.playing ? ICON.pause : ICON.play;
+    pp.setAttribute('aria-label', end ? 'Replay' : this.playing ? 'Pause' : 'Play');
+  },
+  render(){
+    const i = this.sceneAt(this.T);
+    if (i !== this.cur){
+      screen.innerHTML = ''; const el = document.createElement('section'); screen.appendChild(el);
+      SCENES[i].mount(el); this.el = el; this.cur = i;
+      chBtns.forEach((b, k) => { b.classList.toggle('on', k === i); b.toggleAttribute('aria-current', k === i); });
+      where.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(SCENES.length).padStart(2, '0') + '  ' + SCENES[i].label;
+      brand.classList.toggle('on', i > 0);
+    }
+    const lt = this.T - starts[i];
+    SCENES[i].update(lt, this.el);
+    chBtns.forEach((b, k) => b.style.setProperty('--p', clamp((this.T - starts[k]) / SCENES[k].dur)));
+    const mm = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    tc.textContent = mm(this.T) + ' / ' + mm(total);
+    // pixel dissolve at every cut (the films' signature transition)
+    const [x, w, h] = canvas2d(fx);
+    if (!reduced){
+      const D = .34, d = Math.min(lt, i === SCENES.length - 1 ? 9 : SCENES[i].dur - lt), cov = i === 0 && lt < D ? 0 : 1 - d / D;
+      const beat = (i === 0 && lt > 1) || (i === 1 && lt < 1) || (i === SCENES.length - 2 && lt > 1) || (i === SCENES.length - 1 && lt < 1);
+      if (cov > 0){
+        const c = 26;
+        for (let gy = 0; gy * c < h; gy++) for (let gx = 0; gx * c < w; gx++){
+          const v = hash(gx * 7 + 1, gy * 13 + 5);
+          if (v < cov){ x.fillStyle = beat ? (v > cov - .035 ? C.bg : C.acc) : (v > cov - .035 ? C.acc : C.bg); x.fillRect(gx * c, gy * c, c, c); }
+        }
+      }
+    }
+  },
+};
+let last = performance.now();
+function frame(now){
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (player.playing){ player.T += dt; if (player.T >= total){ player.T = total - .0005; player.playing = false; player.ui(); } player.dirty = true; }
+  if (player.dirty){ FRAME = Math.floor(player.T * 18); player.render(); player.dirty = false; }
+  requestAnimationFrame(frame);
 }
-document.querySelectorAll("canvas[data-viz]").forEach(c => animate(c, VIZ[c.dataset.viz], { hover: c.closest(".part") }));
-
-/* ---------- brewing: stencil print, then reflow, shared clock ---------- */
-const CYCLE = 11;                       // s: 0-2.4 stencil print, 2.4-9.6 reflow profile (0-300 s), 9.6-11 hold
-const PROF = [[0,25],[90,150],[180,200],[215,232],[228,245],[245,232],[300,95]];
-const tempAt = s => { for (let i = 1; i < PROF.length; i++) if (s <= PROF[i][0]) { const [a, ta] = PROF[i - 1], [b, tb] = PROF[i], u = (s - a) / (b - a), e = u * u * (3 - 2 * u); return ta + (tb - ta) * e; } return PROF[PROF.length - 1][1]; };
-const phaseOf = t => { const c = t % CYCLE; if (c < 2.4) return { stage: "print", p: c / 2.4, sec: 0 }; if (c < 9.6) { const sec = (c - 2.4) / 7.2 * 300; return { stage: "reflow", p: (c - 2.4) / 7.2, sec }; } return { stage: "hold", p: (c - 9.6) / 1.4, sec: 300 }; };
-const zoneEl = document.getElementById("zone"), treadEl = document.getElementById("tread");
-let lastZone = "", lastT = -1;
-function zoneName(ph){ if (ph.stage === "print") return "Stencil print"; if (ph.stage === "hold") return "Inspect"; const s = ph.sec; return s < 90 ? "Preheat" : s < 180 ? "Soak" : s < 250 ? "Reflow" : "Cooling"; }
-
-function drawProfile(g, w, h, t){
-  const L = w * .1, R = w * .96, T = h * .1, B = h * .84, X = s => L + s / 300 * (R - L), Y = c => B - (c - 25) / (260 - 25) * (B - T);
-  g.font = `500 ${Math.max(9, w / 56)}px ${MONO}`;
-  [["Preheat",0,90],["Soak",90,180],["Reflow",180,250],["Cooling",250,300]].forEach(([n, a, b], i) => {
-    g.fillStyle = i % 2 ? "rgba(236,231,218,.025)" : "rgba(236,231,218,.0)"; g.fillRect(X(a), T, X(b) - X(a), B - T);
-    g.fillStyle = C.dim; g.textAlign = "center"; g.textBaseline = "top"; g.fillText(n.toUpperCase(), (X(a) + X(b)) / 2, B + 6);
-  });
-  g.strokeStyle = C.rule; g.lineWidth = 1; [100, 150, 200, 250].forEach(c => { g.beginPath(); g.moveTo(L, Y(c)); g.lineTo(R, Y(c)); g.stroke(); g.fillStyle = C.dim; g.textAlign = "right"; g.textBaseline = "middle"; g.fillText(c, L - 6, Y(c)); });
-  g.setLineDash([4, 4]); g.strokeStyle = "rgba(255,181,71,.55)"; g.beginPath(); g.moveTo(L, Y(217)); g.lineTo(R, Y(217)); g.stroke(); g.setLineDash([]);
-  g.fillStyle = C.led; g.textAlign = "left"; g.textBaseline = "bottom"; g.fillText("217 °C liquidus", L + 6, Y(217) - 3);
-  g.strokeStyle = "rgba(236,231,218,.22)"; g.lineWidth = 1.5; g.beginPath(); for (let s = 0; s <= 300; s += 2) { const x = X(s), y = Y(tempAt(s)); s ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
-  const ph = phaseOf(t), cur = ph.stage === "print" ? 0 : ph.sec;
-  g.strokeStyle = C.gold; g.lineWidth = 2.2; g.beginPath(); for (let s = 0; s <= cur; s += 2) { const x = X(s), y = Y(tempAt(s)); s ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
-  const cx = X(cur), cy = Y(tempAt(cur)); g.fillStyle = C.gold; g.beginPath(); g.arc(cx, cy, 4, 0, 7); g.fill();
-  g.strokeStyle = "rgba(214,168,78,.35)"; g.beginPath(); g.moveTo(cx, T); g.lineTo(cx, B); g.stroke();
-  const zn = zoneName(ph), tc = Math.round(tempAt(cur));
-  if (zn !== lastZone) { zoneEl.textContent = zn; lastZone = zn; }
-  if (tc !== lastT) { treadEl.textContent = tc + " °C"; lastT = tc; }
-}
-
-function drawBoard(g, w, h, t, st){
-  if (!st.init || st.w !== w) {
-    st.w = w; st.init = true; const u = Math.min(w, h * 1.25) / 100; st.u = u; st.pads = []; st.parts = [];
-    const add = (x, y, pw, ph, round) => st.pads.push({ x, y, w: pw, h: ph, round });
-    // U8: QFN-32 style, 8 pads per side + thermal pad
-    const qx = w * .22, qy = h * .33, qs = 22 * u;
-    for (let i = 0; i < 8; i++) { const o = (i - 3.5) * 2.4 * u;
-      add(qx + o - .6 * u, qy - qs / 2 - 3.4 * u, 1.2 * u, 3 * u); add(qx + o - .6 * u, qy + qs / 2 + .4 * u, 1.2 * u, 3 * u);
-      add(qx - qs / 2 - 3.4 * u, qy + o - .6 * u, 3 * u, 1.2 * u); add(qx + qs / 2 + .4 * u, qy + o - .6 * u, 3 * u, 1.2 * u); }
-    add(qx - 6 * u, qy - 6 * u, 12 * u, 12 * u);
-    st.parts.push({ d: "U8", x: qx - qs / 2 - 5 * u, y: qy - qs / 2 - 5 * u, w: qs + 10 * u, h: qs + 10 * u });
-    // U9: BGA 7x7
-    const bx = w * .6, by = h * .34, pitch = 3.6 * u;
-    for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) add(bx + (c - 3) * pitch, by + (r - 3) * pitch, 1.1 * u, 1.1 * u, true);
-    st.parts.push({ d: "U9", x: bx - 3.5 * pitch - 2 * u, y: by - 3.5 * pitch - 2 * u, w: pitch * 7 + 4 * u, h: pitch * 7 + 4 * u, bga: true });
-    // U10: SOIC-8
-    const sx = w * .3, sy = h * .74;
-    for (let i = 0; i < 4; i++) { add(sx + (i - 1.5) * 4.4 * u - 1 * u, sy - 9 * u, 2 * u, 5 * u); add(sx + (i - 1.5) * 4.4 * u - 1 * u, sy + 4 * u, 2 * u, 5 * u); }
-    st.parts.push({ d: "U10", x: sx - 10 * u, y: sy - 10.5 * u, w: 20 * u, h: 21 * u });
-    // passives
-    const passives = [[.74,.69,"C21"],[.88,.69,"C22"],[.66,.84,"R14"],[.11,.62,"R15"]];
-    const pStart = st.pads.length;
-    passives.forEach(([fx, fy, d]) => { const x = w * fx, y = h * fy;
-      add(x - 3.2 * u, y - 1.2 * u, 2.2 * u, 2.4 * u); add(x + 1 * u, y - 1.2 * u, 2.2 * u, 2.4 * u);
-      st.parts.push({ d, x: x - 4.6 * u, y: y - 2.6 * u, w: 9.2 * u, h: 5.2 * u, small: true }); });
-    // routed traces: orthogonal runs with 45° bends, like a real layout
-    const P = i => { const p = st.pads[i]; return { x: p.x + p.w / 2, y: p.y + p.h / 2, p }; };
-    const hThen45 = (a, b) => { const s = Math.sign(b.x - a.x) || 1; return [[a.x, a.y], [b.x - s * Math.abs(b.y - a.y), a.y], [b.x, b.y]]; };
-    const vThen45 = (a, b) => { const s = Math.sign(b.y - a.y) || 1; return [[a.x, a.y], [a.x, b.y - s * Math.abs(b.x - a.x)], [b.x, b.y]]; };
-    st.tr = [];
-    const bga0 = 33, soic0 = bga0 + 49;
-    for (let i = 1; i <= 6; i++) { const a = P(i * 4 + 3), b = P(bga0 + i * 7); st.tr.push(hThen45({ x: a.p.x + a.p.w, y: a.y }, { x: b.x, y: b.y })); }        // U8 → U9 bus
-    for (let j = 0; j < 4; j++) { const a = P(soic0 + j * 2), b = P((j + 2) * 4 + 1); st.tr.push(vThen45({ x: a.x, y: a.p.y }, { x: b.x, y: b.p.y + b.p.h })); } // U10 → U8
-    for (let j = 0; j < 4; j++) { const a = P(soic0 + j * 2 + 1); st.tr.push([[a.x, a.p.y + a.p.h], [a.x, h + 4]]); }                                        // U10 → edge
-    passives.forEach((_, k) => { const a = P(pStart + k * 2 + 1), right = k !== 3; st.tr.push(right ? [[a.x, a.y], [a.x + 6 * u, a.y], [a.x + 10 * u, a.y + 4 * u], [w + 4, a.y + 4 * u]] : [[P(pStart + k * 2).x, a.y], [-4, a.y]]); });
-    for (let i = 0; i < 7; i++) { const b = P(bga0 + i * 7 + 6); st.tr.push(hThen45({ x: b.x, y: b.y }, { x: w + 4, y: b.y - 6 * u })); }                       // U9 → edge
-  }
-  const u = st.u, ph = phaseOf(t);
-  // grid + traces
-  g.fillStyle = "rgba(236,231,218,.035)"; for (let x = 0; x < w; x += 4 * u) for (let y = 0; y < h; y += 4 * u) g.fillRect(x, y, 1, 1);
-  g.strokeStyle = "rgba(214,168,78,.16)"; g.lineWidth = .9 * u; g.lineJoin = "round";
-  st.tr.forEach(pts => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); });
-  // oven band (conveyor through the heat zones)
-  let bandX = -1, T = 25;
-  if (ph.stage === "reflow") { T = tempAt(ph.sec); bandX = ph.p * (w * 1.3) - w * .15;
-    const gr = g.createLinearGradient(bandX - w * .25, 0, bandX + w * .1, 0);
-    const a = clamp((T - 60) / 185) * .32; gr.addColorStop(0, "rgba(255,120,40,0)"); gr.addColorStop(.75, `rgba(255,140,50,${a})`); gr.addColorStop(1, "rgba(255,120,40,0)");
-    g.fillStyle = gr; g.fillRect(0, 0, w, h); }
-  // pads: bare copper -> paste -> molten -> solder joint
-  st.pads.forEach((p, i) => {
-    const cx = p.x + p.w / 2, order = cx / w;
-    let col = "#6b5428", glow = 0;                                       // bare ENIG-ish copper
-    const printed = ph.stage !== "print" || ph.p > order * .9;
-    if (printed) col = "#8d9196";                                       // grey solder paste
-    if (ph.stage === "reflow" && T > 217 && cx < bandX + w * .05) { col = "#e9ecef"; glow = clamp((T - 217) / 28); }
-    if ((ph.stage === "reflow" && T <= 217 && ph.sec > 230) || ph.stage === "hold") col = "#d5d9dd";
-    if (glow > 0) { g.shadowColor = `rgba(255,170,90,${.75 * glow})`; g.shadowBlur = 6 * u * glow; }
-    g.fillStyle = col;
-    if (p.round) { g.beginPath(); g.arc(cx, p.y + p.h / 2, p.w * .62, 0, 7); g.fill(); }
-    else g.fillRect(p.x, p.y, p.w, p.h);
-    g.shadowBlur = 0; g.shadowColor = "transparent";
-  });
-  // silkscreen outlines + DNP
-  g.font = `500 ${Math.max(9, 2.2 * u)}px ${MONO}`;
-  st.parts.forEach(pt => {
-    g.strokeStyle = "rgba(236,231,218,.55)"; g.lineWidth = 1; g.setLineDash(pt.small ? [] : [3, 3]); g.strokeRect(pt.x, pt.y, pt.w, pt.h); g.setLineDash([]);
-    if (!pt.small) { g.fillStyle = "rgba(236,231,218,.8)"; g.beginPath(); g.arc(pt.x - 2 * u, pt.y - 2 * u, .7 * u, 0, 7); g.fill(); }
-    g.fillStyle = C.ink; g.textAlign = "left"; g.textBaseline = "bottom"; g.fillText(pt.d, pt.x, pt.y - 1.5 * u);
-    if (!pt.small) { g.fillStyle = C.muted; g.textAlign = "right"; g.fillText("DNP", pt.x + pt.w, pt.y - 1.5 * u); }
-  });
-  // ghost of a part being placed during inspection
-  if (ph.stage === "hold") { const p = st.parts[1], a = Math.sin(ph.p * Math.PI);
-    g.fillStyle = `rgba(20,24,22,${.85 * a})`; g.fillRect(p.x + 2, p.y + 2, p.w - 4, p.h - 4);
-    g.strokeStyle = `rgba(214,168,78,${a})`; g.lineWidth = 1.4; g.strokeRect(p.x + 2, p.y + 2, p.w - 4, p.h - 4);
-    g.fillStyle = `rgba(214,168,78,${a})`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("placing…", p.x + p.w / 2, p.y + p.h / 2); }
-  // fiducials
-  [[.95,.07],[.05,.93]].forEach(([fx, fy]) => { g.strokeStyle = C.copper; g.lineWidth = 1.2; g.beginPath(); g.arc(w * fx, h * fy, 2.4 * u, 0, 7); g.stroke(); g.fillStyle = C.copper; g.beginPath(); g.arc(w * fx, h * fy, 1 * u, 0, 7); g.fill(); });
-}
-animate(document.getElementById("profile"), drawProfile, { still: 7600, loop: true });
-animate(document.getElementById("board"), drawBoard, { still: 7600, loop: true });
-
-let rT; const layout = () => { drawWafer(); drawBand(); };
-addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(layout, 120); });
-layout();
+pp.addEventListener('click', () => player.toggle());
+brand.addEventListener('click', e => { e.preventDefault(); player.jump(0); });
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('a')) return;
+  if (e.key === ' ' || e.key === 'k'){ e.preventDefault(); player.toggle(); }
+  else if (e.key === 'ArrowRight'){ player.jump(Math.min(SCENES.length - 1, player.cur + 1)); }
+  else if (e.key === 'ArrowLeft'){ const i = player.cur, lt = player.T - starts[i]; player.jump(lt > 1.2 || i === 0 ? i : i - 1); }
+  else if (/^[1-8]$/.test(e.key)){ player.jump(+e.key - 1); }
+});
+addEventListener('resize', () => { player.dirty = true; });
+document.addEventListener('visibilitychange', () => { last = performance.now(); });
+if (reduced){ player.T = starts[0] + SCENES[0].dur - .001; }
+const qt = parseFloat(new URLSearchParams(location.search).get('t'));      // ?t=12.5 opens paused on that moment
+if (qt >= 0){ player.T = Math.min(qt, total - .001); player.playing = false; }
+player.ui();
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(t => { last = t; frame(t); }));
+})();
 </script>
 </body>
 </html>
