@@ -176,12 +176,12 @@ let FRAME = 0;                                                 // scramble glyph
 function decode(el, str, p, seed = 1){            // scramble-then-settle text, layout never shifts
   const n = str.length, k = Math.floor(clamp(p) * n), tail = p >= 1 || p <= 0 ? 0 : Math.min(n - k, 7);   // nothing shows before its turn
   let s = esc(str.slice(0, k));
-  for (let i = 0; i < tail; i++){ const ch = str[k + i]; s += ch === ' ' ? ' ' : GL[Math.floor(hash(seed * 31 + k + i, FRAME) * GL.length)]; }
+  for (let i = 0; i < tail; i++){ const ch = str[k + i]; s += ch === ' ' ? ' ' : GL[Math.floor(hash(seed * 31 + i, FRAME) * GL.length)]; }
   el.innerHTML = s + '<span class="g">' + esc(str.slice(k + tail)) + '</span>';
 }
 /* motion timing, measured from MONOLITH at 24 fps: states hold 3-4 frames, short strings type at ~15-25 chars/s,
    a pick holds ~0.6 s then the list leaves row by row, cuts take ~0.8 s. */
-const TYPE_CPS = 24, LINE_STEP = .11;
+const TYPE_CPS = 18, LINE_STEP = .11;
 const typeDur = str => Math.max(.35, str.length / TYPE_CPS);
 function lines(el, str, t, start){                 // reveal a paragraph one rendered line at a time; returns when it finishes
   if (el._src !== str){ el._src = str; el.innerHTML = str.split(' ').map(w => `<span>${esc(w)}</span>`).join(' '); el._rows = null; }
